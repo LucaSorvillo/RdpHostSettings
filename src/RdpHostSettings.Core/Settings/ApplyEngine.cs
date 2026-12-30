@@ -118,18 +118,31 @@ public sealed class ApplyEngine(ISystemBackend backend, IReadOnlySet<ValueId> ma
             backend.LocalPolicy.Apply(changes.ToDictionary(change => change.Id, change => change.After.Local));
             _done.UnionWith(changes);
 
-            // Ciò che esce dai criteri si controlla a mano. L'aggiornamento toglie il valore che avevano scritto i criteri
-            // locali: se adesso ce n'è uno diverso lo impone qualcun altro, per esempio un dominio, e resta com'è.
-            foreach (var change in changes.Where(change => change.After.Local is null))
+            foreach (var change in changes)
             {
                 _current = [change];
-                var actual = backend.Registry.Read(change.Id);
-                var isForeign = actual is not null && !Equals(actual, change.Before.Local?.Data);
-                if (change.After.Effective is not null || !isForeign)
-                {
-                    Set(change.Id, change.After.Effective);
-                }
+                CompletePolicy(change);
+            }
+        }
 
+        /// <summary>
+        /// Di solito basta l'aggiornamento dei criteri. Restano da sistemare a mano i valori lasciati da uno script, che
+        /// Windows non toglie, e quelli di un backup in cui il registro era diverso dai criteri locali.
+        /// </summary>
+        private void CompletePolicy(ValueChange change)
+        {
+            // Se il valore attivo non viene dai criteri locali lo impone qualcun altro, per esempio un dominio: resta com'è.
+            var actual = backend.Registry.Read(change.Id);
+            var isForeign = change.After.Local is { } entry
+                ? !Equals(actual, entry.Data)
+                : actual is not null && !Equals(actual, change.Before.Local?.Data);
+            if (!isForeign || change.After is { Local: null, Effective: not null })
+            {
+                Set(change.Id, change.After.Effective);
+            }
+
+            if (change.After.Local is null)
+            {
                 CleanUpKey(change);
             }
         }

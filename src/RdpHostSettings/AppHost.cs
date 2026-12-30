@@ -89,7 +89,23 @@ public sealed class AppHost
 
     private (ISystemBackend Backend, IDataStore Data) CreateBackend(StartupOptions options)
     {
-        Scenario = Scenario.Load(options.Scenario ?? Scenario.DefaultName);
-        return (new SimulatedBackend(Scenario), new MemoryDataStore());
+        if (options.Scenario is { } name)
+        {
+            Scenario = Scenario.Load(name);
+            return (new SimulatedBackend(Scenario), new MemoryDataStore());
+        }
+
+        try
+        {
+            return (new WindowsBackend(), DataFolder.Open(Path.GetDirectoryName(Environment.ProcessPath)!));
+        }
+        catch (UntrustedFolderException error)
+        {
+            var text = new Localizer(Localizer.Resolve(options.Language, _windowsLanguage));
+            throw new StartupException(text.Format("Data_Untrusted", error.Folder), error);
+        }
     }
 }
+
+/// <summary>L'app non può partire, e il messaggio spiega già all'utente il perché.</summary>
+public sealed class StartupException(string message, Exception inner) : Exception(message, inner);

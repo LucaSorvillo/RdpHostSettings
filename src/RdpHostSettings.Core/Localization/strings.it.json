@@ -41,6 +41,7 @@
   "ReadOnly_NotAdministrator": "L'app non ha i permessi di amministratore: puoi guardare le impostazioni, ma non cambiarle.",
   "Data_ErrorTitle": "Non riesco a salvare i backup",
   "Data_ErrorMessage": "Senza un backup l'app non applica modifiche. {0}",
+  "Data_Untrusted": "La cartella {0} non è stata creata da un amministratore: qualcun altro potrebbe aver modificato i backup che contiene. Controllala, spostala altrove e riapri l'app.",
   "Restart_Title": "Riavvio necessario",
   "Restart_Message": "Le modifiche applicate valgono dopo il riavvio del PC.",
   "Restart_Remote": "Sei collegato da remoto: con il riavvio la sessione cadrà.",

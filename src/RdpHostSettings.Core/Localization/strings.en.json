@@ -41,6 +41,7 @@
   "ReadOnly_NotAdministrator": "The app doesn't have administrator permissions: you can view the settings but not change them.",
   "Data_ErrorTitle": "Backups can't be saved",
   "Data_ErrorMessage": "The app doesn't apply changes without a backup. {0}",
+  "Data_Untrusted": "The folder {0} wasn't created by an administrator, so someone else may have changed the backups in it. Check it, move it elsewhere and reopen the app.",
   "Restart_Title": "Restart needed",
   "Restart_Message": "The changes you applied take effect after the PC restarts.",
   "Restart_Remote": "You're connected remotely: restarting will end your session.",

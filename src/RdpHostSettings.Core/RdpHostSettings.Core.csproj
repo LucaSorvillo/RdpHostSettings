@@ -10,6 +10,17 @@
     <EmbeddedResource Include="Simulation\Scenarios\*.json" LogicalName="scenario.%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.16" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Le DLL di Windows si caricano solo da System32, mai dalla cartella dell'exe. -->
+    <AssemblyAttribute Include="System.Runtime.InteropServices.DefaultDllImportSearchPaths">
+      <_Parameter1>System.Runtime.InteropServices.DllImportSearchPath.System32</_Parameter1>
+      <_Parameter1_IsLiteral>true</_Parameter1_IsLiteral>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="RdpHostSettings.Tests" />
   </ItemGroup>
 </Project>

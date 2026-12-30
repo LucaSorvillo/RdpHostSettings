@@ -30,6 +30,9 @@ public partial class App : Application
     }
 
     /// <summary>Senza questo l'app si chiuderebbe senza dire nulla.</summary>
-    private static void ShowFatalError(Exception error) =>
-        NativeMethods.MessageBox(0, $"{error.Message}\n\n{error.GetType().Name}", Name, NativeMethods.IconError);
+    private static void ShowFatalError(Exception error)
+    {
+        var message = error is StartupException ? error.Message : $"{error.Message}\n\n{error.GetType().Name}";
+        NativeMethods.MessageBox(0, message, Name, NativeMethods.IconError);
+    }
 }

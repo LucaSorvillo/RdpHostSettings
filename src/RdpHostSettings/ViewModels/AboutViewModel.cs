@@ -75,7 +75,10 @@ public sealed partial class AboutViewModel(AppHost host, IShell shell) : PageVie
         if (Session.Data.Location is { } folder)
         {
             Directory.CreateDirectory(folder);
-            Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { folder } })?.Dispose();
+
+            // Percorso completo: un explorer.exe messo accanto all'app non deve partire al suo posto.
+            var explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+            Process.Start(new ProcessStartInfo(explorer) { ArgumentList = { folder } })?.Dispose();
         }
     }
 
