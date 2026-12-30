@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="RdpHostSettings.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:RdpHostSettings.Controls"
+    xmlns:tk="using:CommunityToolkit.WinUI.Controls"
+    xmlns:vm="using:RdpHostSettings.ViewModels">
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource PagePanelStyle}">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{c:Loc Key=About_Title}" />
+            <tk:SettingsCard Description="{c:Loc Key=About_Description}" Header="RDP Host Settings">
+                <tk:SettingsCard.HeaderIcon>
+                    <ImageIcon Source="ms-appx:///Assets/AppIcon.png" />
+                </tk:SettingsCard.HeaderIcon>
+                <TextBlock
+                    AutomationProperties.AutomationId="Version"
+                    IsTextSelectionEnabled="True"
+                    Text="{x:Bind ViewModel.Version}" />
+            </tk:SettingsCard>
+
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{c:Loc Key=About_SectionApp}" />
+            <tk:SettingsCard Description="{c:Loc Key=About_LanguageDescription}" Header="{c:Loc Key=About_Language}">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xF2B7;" />
+                </tk:SettingsCard.HeaderIcon>
+                <ComboBox
+                    MinWidth="180"
+                    AutomationProperties.AutomationId="Language"
+                    ItemsSource="{x:Bind ViewModel.Languages}"
+                    SelectedIndex="{x:Bind ViewModel.LanguageIndex, Mode=TwoWay}" />
+            </tk:SettingsCard>
+            <tk:SettingsCard Header="{c:Loc Key=About_Theme}">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE790;" />
+                </tk:SettingsCard.HeaderIcon>
+                <ComboBox
+                    MinWidth="180"
+                    AutomationProperties.AutomationId="Theme"
+                    ItemsSource="{x:Bind ViewModel.Themes}"
+                    SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}" />
+            </tk:SettingsCard>
+            <tk:SettingsCard Description="{x:Bind ViewModel.DataFolder}" Header="{c:Loc Key=About_Data}">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE8B7;" />
+                </tk:SettingsCard.HeaderIcon>
+                <Button
+                    Command="{x:Bind ViewModel.OpenFolderCommand}"
+                    Content="{c:Loc Key=About_OpenFolder}"
+                    Visibility="{x:Bind ViewModel.HasDataFolder}" />
+            </tk:SettingsCard>
+
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{c:Loc Key=About_SectionCredits}" />
+            <tk:SettingsCard Description="{x:Bind ViewModel.BetterRdpDescription}" Header="BetterRDP">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE734;" />
+                </tk:SettingsCard.HeaderIcon>
+                <c:CopyButton Text="{x:Bind ViewModel.BetterRdpUrl}" />
+            </tk:SettingsCard>
+            <tk:SettingsExpander
+                Description="{c:Loc Key=About_LibrariesDescription}"
+                Header="{c:Loc Key=About_Libraries}"
+                ItemsSource="{x:Bind ViewModel.Libraries}">
+                <tk:SettingsExpander.HeaderIcon>
+                    <FontIcon Glyph="&#xE8F1;" />
+                </tk:SettingsExpander.HeaderIcon>
+                <tk:SettingsExpander.ItemTemplate>
+                    <DataTemplate x:DataType="vm:Library">
+                        <tk:SettingsCard Description="{x:Bind License}" Header="{x:Bind Name}" />
+                    </DataTemplate>
+                </tk:SettingsExpander.ItemTemplate>
+            </tk:SettingsExpander>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

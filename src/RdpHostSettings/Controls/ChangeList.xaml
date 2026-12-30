@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="RdpHostSettings.Controls.ChangeList"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:RdpHostSettings.Controls"
+    xmlns:tk="using:CommunityToolkit.WinUI.Controls"
+    xmlns:vm="using:RdpHostSettings.ViewModels"
+    IsTabStop="False">
+    <UserControl.Resources>
+        <!--  "Prima → dopo" occupa più spazio di un interruttore: sotto questa larghezza va sotto il nome.  -->
+        <x:Double x:Key="SettingsCardWrapThreshold">720</x:Double>
+    </UserControl.Resources>
+    <ItemsRepeater ItemsSource="{x:Bind Rows, Mode=OneWay}">
+        <ItemsRepeater.Layout>
+            <StackLayout Spacing="4" />
+        </ItemsRepeater.Layout>
+        <ItemsRepeater.ItemTemplate>
+            <DataTemplate x:DataType="vm:ChangeRow">
+                <tk:SettingsCard AutomationProperties.Name="{x:Bind Spoken}" Header="{x:Bind Title}">
+                    <tk:SettingsCard.Description>
+                        <StackPanel Spacing="4">
+                            <TextBlock
+                                Style="{StaticResource SecondaryCaptionStyle}"
+                                Text="{x:Bind Detail}"
+                                Visibility="{x:Bind c:Ui.VisibleIfText(Detail)}" />
+                            <TextBlock
+                                Style="{StaticResource SecondaryCaptionStyle}"
+                                Text="{x:Bind Note}"
+                                Visibility="{x:Bind c:Ui.VisibleIfText(Note)}" />
+                            <c:LabelList Labels="{x:Bind Labels}" />
+                            <StackPanel
+                                Margin="0,2,0,0"
+                                Orientation="Horizontal"
+                                Spacing="6"
+                                Visibility="{x:Bind HasOutcome}">
+                                <FontIcon FontSize="12" Glyph="{x:Bind OutcomeGlyph}" />
+                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind OutcomeText}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </tk:SettingsCard.Description>
+                    <c:BeforeAfterPanel>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SecondaryTextStyle}" Text="{x:Bind Before.Main}" />
+                            <TextBlock
+                                Style="{StaticResource SecondaryCaptionStyle}"
+                                Text="{x:Bind Before.Raw}"
+                                Visibility="{x:Bind c:Ui.VisibleIfText(Before.Raw)}" />
+                        </StackPanel>
+                        <FontIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Glyph="&#xE72A;"
+                            Visibility="{x:Bind c:Ui.CollapsedIf(IsUnmodified)}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="{x:Bind After.Main}" />
+                            <TextBlock
+                                Style="{StaticResource SecondaryCaptionStyle}"
+                                Text="{x:Bind After.Raw}"
+                                Visibility="{x:Bind c:Ui.VisibleIfText(After.Raw)}" />
+                        </StackPanel>
+                    </c:BeforeAfterPanel>
+                </tk:SettingsCard>
+            </DataTemplate>
+        </ItemsRepeater.ItemTemplate>
+    </ItemsRepeater>
+</UserControl>

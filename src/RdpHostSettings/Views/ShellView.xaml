@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="RdpHostSettings.Views.ShellView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:RdpHostSettings.Controls"
+    xmlns:core="using:RdpHostSettings.Core.Settings">
+    <UserControl.KeyboardAccelerators>
+        <KeyboardAccelerator Key="F" Invoked="OnFindInvoked" Modifiers="Control" />
+        <KeyboardAccelerator Key="F5" Invoked="OnReloadInvoked" />
+    </UserControl.KeyboardAccelerators>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TitleBar
+            x:Name="AppTitleBar"
+            Title="RDP Host Settings"
+            IsPaneToggleButtonVisible="True"
+            PaneToggleRequested="OnPaneToggleRequested">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="ms-appx:///Assets/AppIcon.png" />
+            </TitleBar.IconSource>
+            <AutoSuggestBox
+                x:Name="SearchBox"
+                Width="360"
+                VerticalAlignment="Center"
+                AutomationProperties.AutomationId="Search"
+                AutomationProperties.Name="{c:Loc Key=Search_Placeholder}"
+                PlaceholderText="{c:Loc Key=Search_Placeholder}"
+                QueryIcon="Find"
+                QuerySubmitted="OnSearchSubmitted"
+                TextChanged="OnSearchTextChanged"
+                TextMemberPath="Title"
+                UpdateTextOnSelect="False">
+                <AutoSuggestBox.ItemTemplate>
+                    <DataTemplate x:DataType="core:SearchResult">
+                        <StackPanel Margin="0,6" AutomationProperties.Name="{x:Bind Title}">
+                            <TextBlock Text="{x:Bind Title}" TextWrapping="Wrap" />
+                            <TextBlock
+                                Style="{StaticResource SecondaryCaptionStyle}"
+                                Text="{x:Bind Detail}"
+                                Visibility="{x:Bind c:Ui.VisibleIfText(Detail)}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </AutoSuggestBox.ItemTemplate>
+            </AutoSuggestBox>
+        </TitleBar>
+
+        <NavigationView
+            x:Name="Navigation"
+            Grid.Row="1"
+            IsBackButtonVisible="Collapsed"
+            IsPaneToggleButtonVisible="False"
+            IsSettingsVisible="False"
+            OpenPaneLength="260"
+            SelectionChanged="OnNavigationSelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem
+                    AutomationProperties.AutomationId="Nav_General"
+                    Content="{c:Loc Key=Nav_General}"
+                    Tag="General">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE7F4;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem
+                    AutomationProperties.AutomationId="Nav_Presets"
+                    Content="{c:Loc Key=Nav_Presets}"
+                    Tag="Presets">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE9E9;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem
+                    AutomationProperties.AutomationId="Nav_Policies"
+                    Content="{c:Loc Key=Nav_Policies}"
+                    Tag="Policies">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8FD;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem
+                    AutomationProperties.AutomationId="Nav_Registry"
+                    Content="{c:Loc Key=Nav_Registry}"
+                    Tag="Registry">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8F1;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem
+                    AutomationProperties.AutomationId="Nav_Backup"
+                    Content="{c:Loc Key=Nav_Backup}"
+                    Tag="Backup">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE81C;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem
+                    AutomationProperties.AutomationId="Nav_About"
+                    Content="{c:Loc Key=Nav_About}"
+                    Tag="About">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE946;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!--  Gli avvisi restano allineati alla colonna delle pagine.  -->
+                <StackPanel
+                    MaxWidth="1064"
+                    Padding="32,12,32,0"
+                    Spacing="4">
+                    <InfoBar
+                        Title="{c:Loc Key=Simulation_Title}"
+                        IsClosable="False"
+                        IsOpen="{x:Bind ViewModel.IsSimulation}"
+                        Message="{x:Bind ViewModel.SimulationMessage}"
+                        Severity="Warning" />
+                    <InfoBar
+                        Title="{c:Loc Key=ReadOnly_Title}"
+                        IsClosable="False"
+                        IsOpen="{x:Bind ViewModel.IsReadOnly}"
+                        Message="{x:Bind ViewModel.ReadOnlyMessage}"
+                        Severity="Warning" />
+                    <InfoBar
+                        Title="{c:Loc Key=Data_ErrorTitle}"
+                        IsClosable="False"
+                        IsOpen="{x:Bind ViewModel.HasDataError}"
+                        Message="{x:Bind ViewModel.DataErrorMessage}"
+                        Severity="Error" />
+                    <InfoBar
+                        Title="{c:Loc Key=Restart_Title}"
+                        IsClosable="False"
+                        IsOpen="{x:Bind ViewModel.IsRestartNeeded, Mode=OneWay}"
+                        Message="{x:Bind ViewModel.RestartMessage}"
+                        Severity="Informational">
+                        <InfoBar.Content>
+                            <StackPanel
+                                Margin="0,0,0,16"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <Button
+                                    AutomationProperties.AutomationId="RestartNow"
+                                    Command="{x:Bind ViewModel.RestartCommand}"
+                                    Content="{c:Loc Key=Restart_Now}" />
+                                <Button
+                                    AutomationProperties.AutomationId="RestartLater"
+                                    Command="{x:Bind ViewModel.PostponeRestartCommand}"
+                                    Content="{c:Loc Key=Restart_Later}" />
+                            </StackPanel>
+                        </InfoBar.Content>
+                    </InfoBar>
+                </StackPanel>
+
+                <ContentControl
+                    x:Name="PageHost"
+                    Grid.Row="1"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch"
+                    IsTabStop="False">
+                    <ContentControl.ContentTransitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition FromVerticalOffset="24" />
+                        </TransitionCollection>
+                    </ContentControl.ContentTransitions>
+                </ContentControl>
+
+                <Border
+                    Grid.Row="2"
+                    Padding="32,12"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                    BorderThickness="0,1,0,0"
+                    Visibility="{x:Bind ViewModel.HasChanges, Mode=OneWay}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="PendingLabel"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AutomationId="PendingCount"
+                            AutomationProperties.LiveSetting="Polite"
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="{x:Bind ViewModel.PendingText, Mode=OneWay}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                            <Button
+                                AutomationProperties.AutomationId="Review"
+                                Command="{x:Bind ViewModel.ReviewCommand}"
+                                Content="{c:Loc Key=Pending_Review}" />
+                            <Button
+                                AutomationProperties.AutomationId="Apply"
+                                Command="{x:Bind ViewModel.ApplyCommand}"
+                                Content="{c:Loc Key=Pending_Apply}"
+                                Style="{StaticResource AccentButtonStyle}" />
+                            <Button
+                                AutomationProperties.AutomationId="Discard"
+                                Command="{x:Bind ViewModel.DiscardCommand}"
+                                Content="{c:Loc Key=Pending_Discard}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </NavigationView>
+    </Grid>
+</UserControl>

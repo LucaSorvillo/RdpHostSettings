@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="RdpHostSettings.Controls.LabelList"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:RdpHostSettings.Controls"
+    xmlns:vm="using:RdpHostSettings.ViewModels"
+    IsTabStop="False">
+    <UserControl.Resources>
+        <Style x:Key="LabelBorderStyle" TargetType="Border">
+            <Setter Property="Padding" Value="7,1,7,2" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <c:LabelTemplateSelector x:Key="LabelSelector">
+            <c:LabelTemplateSelector.Normal>
+                <DataTemplate x:DataType="vm:LabelItem">
+                    <Border
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                        Style="{StaticResource LabelBorderStyle}">
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind Text}" />
+                    </Border>
+                </DataTemplate>
+            </c:LabelTemplateSelector.Normal>
+            <c:LabelTemplateSelector.Warning>
+                <DataTemplate x:DataType="vm:LabelItem">
+                    <Border
+                        Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
+                        BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                        Style="{StaticResource LabelBorderStyle}">
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind Text}" />
+                    </Border>
+                </DataTemplate>
+            </c:LabelTemplateSelector.Warning>
+        </c:LabelTemplateSelector>
+    </UserControl.Resources>
+    <ItemsControl
+        IsTabStop="False"
+        ItemTemplateSelector="{StaticResource LabelSelector}"
+        ItemsSource="{x:Bind Labels, Mode=OneWay}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <c:WrapPanel />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+    </ItemsControl>
+</UserControl>

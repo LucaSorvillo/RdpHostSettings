@@ -339,7 +339,7 @@
           "scope": "computer",
           "restart": true,
           "note": {
-            "it": "Con 1 le cartelle condivise non limitano la velocità sulle reti con latenza alta.",
+            "it": "Con 1 le cartelle condivise non riducono la velocità sulle reti lente a rispondere.",
             "en": "Set to 1, shared folders do not throttle speed on high-latency networks."
           }
         },

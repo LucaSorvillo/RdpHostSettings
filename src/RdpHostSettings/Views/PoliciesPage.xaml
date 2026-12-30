@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="RdpHostSettings.Views.PoliciesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:RdpHostSettings.Controls"
+    xmlns:tk="using:CommunityToolkit.WinUI.Controls"
+    xmlns:v="using:RdpHostSettings.Views"
+    xmlns:vm="using:RdpHostSettings.ViewModels">
+    <UserControl.Resources>
+        <v:PolicyRowTemplateSelector x:Key="RowSelector">
+            <v:PolicyRowTemplateSelector.Info>
+                <DataTemplate x:DataType="vm:InfoRow">
+                    <tk:SettingsCard Description="{x:Bind Text, Mode=OneWay}" Header="{x:Bind Title}">
+                        <c:CopyButton
+                            AutomationProperties.Name="{x:Bind v:PoliciesPage.CopyName(Title)}"
+                            Text="{x:Bind CopyText, Mode=OneWay}"
+                            Visibility="{x:Bind c:Ui.VisibleIfText(CopyText), Mode=OneWay}" />
+                    </tk:SettingsCard>
+                </DataTemplate>
+            </v:PolicyRowTemplateSelector.Info>
+            <v:PolicyRowTemplateSelector.Choice>
+                <DataTemplate x:DataType="vm:ChoiceRow">
+                    <tk:SettingsCard Header="{x:Bind Title}" IsEnabled="{x:Bind IsEnabled, Mode=OneWay}">
+                        <c:ChoiceBox
+                            MinWidth="240"
+                            MaxWidth="420"
+                            AutomationProperties.Name="{x:Bind Title}"
+                            Source="{x:Bind}" />
+                    </tk:SettingsCard>
+                </DataTemplate>
+            </v:PolicyRowTemplateSelector.Choice>
+            <v:PolicyRowTemplateSelector.Number>
+                <DataTemplate x:DataType="vm:NumberRow">
+                    <tk:SettingsCard Header="{x:Bind Title}" IsEnabled="{x:Bind IsEnabled, Mode=OneWay}">
+                        <c:NumberEditor
+                            MinWidth="140"
+                            AutomationProperties.Name="{x:Bind Title}"
+                            Source="{x:Bind}" />
+                    </tk:SettingsCard>
+                </DataTemplate>
+            </v:PolicyRowTemplateSelector.Number>
+            <v:PolicyRowTemplateSelector.Text>
+                <DataTemplate x:DataType="vm:TextRow">
+                    <tk:SettingsCard Header="{x:Bind Title}" IsEnabled="{x:Bind IsEnabled, Mode=OneWay}">
+                        <TextBox
+                            Width="300"
+                            AutomationProperties.IsRequiredForForm="{x:Bind IsRequired}"
+                            AutomationProperties.Name="{x:Bind Title}"
+                            MaxLength="{x:Bind MaxLength}"
+                            Text="{x:Bind Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </tk:SettingsCard>
+                </DataTemplate>
+            </v:PolicyRowTemplateSelector.Text>
+        </v:PolicyRowTemplateSelector>
+
+        <v:PolicyItemTemplateSelector x:Key="ItemSelector">
+            <v:PolicyItemTemplateSelector.Group>
+                <DataTemplate x:DataType="vm:PolicyGroupHeader">
+                    <StackPanel
+                        Margin="0,20,0,4"
+                        Orientation="Horizontal"
+                        Spacing="8">
+                        <TextBlock
+                            AutomationProperties.HeadingLevel="Level2"
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="{x:Bind Title}" />
+                        <TextBlock
+                            VerticalAlignment="Bottom"
+                            Style="{StaticResource SecondaryCaptionStyle}"
+                            Text="{x:Bind Count}" />
+                    </StackPanel>
+                </DataTemplate>
+            </v:PolicyItemTemplateSelector.Group>
+            <v:PolicyItemTemplateSelector.Policy>
+                <DataTemplate x:DataType="vm:PolicyViewModel">
+                    <tk:SettingsExpander
+                        AutomationProperties.AutomationId="{x:Bind Policy.Name}"
+                        AutomationProperties.HelpText="{x:Bind HelpText, Mode=OneWay}"
+                        Header="{x:Bind Name}"
+                        IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                        ItemTemplate="{StaticResource RowSelector}"
+                        ItemsSource="{x:Bind Rows, Mode=OneWay}">
+                        <tk:SettingsExpander.Description>
+                            <StackPanel Spacing="4">
+                                <TextBlock Style="{StaticResource SecondaryCaptionStyle}" Text="{x:Bind ValueNames}" />
+                                <c:LabelList Labels="{x:Bind Labels, Mode=OneWay}" />
+                            </StackPanel>
+                        </tk:SettingsExpander.Description>
+                        <c:ChoiceBox
+                            MinWidth="170"
+                            AutomationProperties.AutomationId="{x:Bind StateId}"
+                            AutomationProperties.Name="{x:Bind StateName}"
+                            IsEnabled="{x:Bind CanEdit}"
+                            Source="{x:Bind}" />
+                    </tk:SettingsExpander>
+                </DataTemplate>
+            </v:PolicyItemTemplateSelector.Policy>
+        </v:PolicyItemTemplateSelector>
+    </UserControl.Resources>
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource PagePanelStyle}">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{c:Loc Key=Policies_Title}" />
+            <InfoBar
+                Title="{c:Loc Key=Policies_MissingTitle}"
+                IsClosable="False"
+                IsOpen="{x:Bind ViewModel.IsMissing}"
+                Message="{x:Bind ViewModel.MissingMessage}"
+                Severity="Warning" />
+            <tk:SettingsCard Description="{x:Bind ViewModel.ShowAllDescription}" Header="{c:Loc Key=Policies_ShowAll}">
+                <ToggleSwitch
+                    AutomationProperties.AutomationId="ShowAll"
+                    IsOn="{x:Bind ViewModel.ShowAll, Mode=TwoWay}"
+                    OffContent="{c:Loc Key=Switch_Off}"
+                    OnContent="{c:Loc Key=Switch_On}" />
+            </tk:SettingsCard>
+            <ItemsRepeater
+                x:Name="PolicyList"
+                ItemTemplate="{StaticResource ItemSelector}"
+                ItemsSource="{x:Bind ViewModel.Items}">
+                <ItemsRepeater.Layout>
+                    <StackLayout Spacing="4" />
+                </ItemsRepeater.Layout>
+            </ItemsRepeater>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

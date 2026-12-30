@@ -182,7 +182,7 @@ public sealed class SettingsWorkspace
         .. Policies.Policies.Where(policy =>
             policy.Values.Any(IsPending) &&
             GetPolicy(policy) is { State: PolicyState.Enabled } status &&
-            policy.Elements.Any(element => element.IsRequired && status.Options[element.Id] is null)),
+            policy.Elements.Any(element => element.IsRequired && status.Options[element.Id] is null or { Value: "" })),
     ];
 
     /// <summary>

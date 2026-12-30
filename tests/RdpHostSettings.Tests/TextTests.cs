@@ -1,9 +1,11 @@
 using System.Text.RegularExpressions;
+using RdpHostSettings.Core.Backend;
 using RdpHostSettings.Core.Localization;
 using RdpHostSettings.Core.Model;
 using RdpHostSettings.Core.Policies;
 using RdpHostSettings.Core.Settings;
 using RdpHostSettings.Core.Simulation;
+using RdpHostSettings.Core.Storage;
 
 namespace RdpHostSettings.Tests;
 
@@ -97,12 +99,68 @@ public partial class TextTests
         Assert.All(italian, text => Assert.Equal(Placeholders(text.Value), Placeholders(english[text.Key])));
     }
 
+    /// <summary>Un testo che manca si vedrebbe con la sua chiave; uno che non serve più non deve restare nei file.</summary>
     [Fact]
-    public void Every_label_state_and_outcome_has_a_text()
+    public void The_app_uses_exactly_the_texts_it_has()
     {
-        var strings = Localizer.LoadStrings("it");
-        Assert.All(Enum.GetNames<ValueLabel>(), name => Assert.Contains("Label_" + name, strings.Keys));
-        Assert.All(Enum.GetNames<PolicyState>(), name => Assert.Contains("PolicyState_" + name, strings.Keys));
+        var keys = Localizer.LoadStrings("it").Keys.ToHashSet();
+        string[] composed =
+        [
+            .. Names<ValueLabel>("Label_"),
+            .. Names<PolicyState>("PolicyState_"),
+            .. Names<ApplyOutcome>("Outcome_"),
+            .. Names<ServiceState>("ServiceState_"),
+            .. Names<BackupKind>("Backup_"),
+            .. Names<IgnoredReason>("Backup_Ignored_"),
+            .. Names<StateFileError>("StateFileError_"),
+            .. Names<ReadOnlyReason>("ReadOnly_").Where(key => key != "ReadOnly_" + ReadOnlyReason.None),
+            .. Names<RemoteDesktopSwitch>("Switch_"),
+            .. Names<RemoteDesktopSwitch>("Confirm_Disable").SelectMany(key => new[] { key + "Title", key + "Message" }),
+            "Apply_Success", "Apply_SuccessMessage", "Apply_Overridden", "Apply_OverriddenMessage", "Apply_FailedMessage", "Apply_RollbackFailedMessage",
+        ];
+
+        var sources = SourceFiles(".xaml", ".cs");
+        var written = sources.SelectMany(source => WrittenKeyPattern().Matches(source)).Select(match => match.Groups["key"].Value).ToHashSet();
+        var counted = sources.SelectMany(source => CountedKeyPattern().Matches(source)).Select(match => match.Groups["key"].Value).ToHashSet();
+        var used = written.Where(key => !key.EndsWith('_') && !counted.Contains(key))
+            .Concat(counted.SelectMany(key => new[] { key + "_One", key + "_Many" }))
+            .Concat(composed)
+            .ToHashSet();
+
+        Assert.True(used.Count > 150, "I sorgenti dell'app non sono stati letti.");
+        Assert.Empty(used.Except(keys));
+        Assert.Empty(keys.Except(used));
+    }
+
+    [Fact]
+    public void Changes_are_described_before_and_after()
+    {
+        var describer = new ChangeDescriber(TestPc.Policies, TestPc.Describer(), new Localizer("it"));
+        var quality = TestPc.Ts("ImageQuality");
+        var three = ValueState.FromPolicy(new PolicyEntry(TestPc.D(3)));
+
+        var policy = describer.Describe(new ValueChange(quality, ValueState.Absent, three));
+        Assert.Equal((TestPc.Policy("TEST_QUALITY").DisplayName, "ImageQuality", null), (policy.Title, policy.Detail, policy.Note));
+        Assert.Equal((new ValueText("Non configurata"), new ValueText("Attivata: Discreta", "0x00000003 (3)")), (policy.Before, policy.After));
+
+        // Se cambia solo ciò che mostra gpedit lo si dice, e l'etichetta "Solo registro" non serve.
+        var aligned = describer.Describe(new ValueChange(quality, ValueState.RegistryOnly(TestPc.D(3)), three));
+        Assert.Equal(new Localizer("it")["Change_JoinsLocalPolicy"], aligned.Note);
+        Assert.Empty(aligned.Labels);
+        Assert.Equal(new Localizer("it")["Change_LeavesLocalPolicy"],
+            describer.Describe(new ValueChange(quality, three, ValueState.RegistryOnly(TestPc.D(3)))).Note);
+
+        var flow = new ValueId(TestPc.TermDD, "FlowControlDisable");
+        var registry = describer.Describe(new ValueChange(flow, ValueState.RegistryOnly(TestPc.D(1)), ValueState.Absent));
+        Assert.Equal(("FlowControlDisable", @"HKLM\" + TestPc.TermDD), (registry.Title, registry.Detail));
+        Assert.Equal((new ValueText("0x00000001 (1)"), new ValueText("Assente")), (registry.Before, registry.After));
+        Assert.Equal([ValueLabel.UncertainEffect], registry.Labels);
+
+        var toggle = describer.Describe(new SwitchChange(RemoteDesktopSwitch.NetworkLevelAuthentication, false, true));
+        Assert.Equal(("Autenticazione a livello di rete", "Disattivato", "Attivato"), (toggle.Title, toggle.Before.Main, toggle.After.Main));
+
+        var unmodified = describer.DescribeUnmodified(flow, ValueState.RegistryOnly(TestPc.D(1)));
+        Assert.Equal(("0x00000001 (1)", "Non modificato da questo preset"), (unmodified.Before.Main, unmodified.After.Main));
     }
 
     [Fact]
@@ -119,6 +177,34 @@ public partial class TextTests
 
     private static IEnumerable<string> Placeholders(string text) => PlaceholderPattern().Matches(text).Select(match => match.Value).Distinct().Order();
 
+    private static IEnumerable<string> Names<T>(string prefix)
+        where T : struct, Enum => Enum.GetNames<T>().Select(name => prefix + name);
+
+    /// <summary>I sorgenti dell'app, trovati risalendo dalla cartella dei test.</summary>
+    private static List<string> SourceFiles(params string[] extensions)
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (root is not null && !File.Exists(Path.Combine(root.FullName, "RdpHostSettings.slnx")))
+        {
+            root = root.Parent;
+        }
+
+        Assert.NotNull(root);
+        return
+        [
+            .. Directory.EnumerateFiles(Path.Combine(root.FullName, "src"), "*.*", SearchOption.AllDirectories)
+                .Where(file => extensions.Contains(Path.GetExtension(file)) && !file.Contains(@"\obj\") && !file.Contains(@"\bin\"))
+                .Select(File.ReadAllText),
+        ];
+    }
+
     [GeneratedRegex(@"\{\d+[^}]*\}")]
     private static partial Regex PlaceholderPattern();
+
+    /// <summary><c>{c:Loc Key=Pagina_Testo}</c> oppure <c>"Pagina_Testo"</c>: solo le chiavi hanno una maiuscola e poi una minuscola.</summary>
+    [GeneratedRegex(@"(?:\{c:Loc Key=|"")(?<key>[A-Z][a-z][A-Za-z]*_[A-Za-z_]*)[}""]")]
+    private static partial Regex WrittenKeyPattern();
+
+    [GeneratedRegex(@"\.Count\(""(?<key>[A-Za-z_]+)""")]
+    private static partial Regex CountedKeyPattern();
 }

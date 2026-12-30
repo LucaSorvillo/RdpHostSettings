@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="RdpHostSettings.Views.PresetsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:RdpHostSettings.Controls"
+    xmlns:tk="using:CommunityToolkit.WinUI.Controls"
+    xmlns:vm="using:RdpHostSettings.ViewModels">
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource PagePanelStyle}">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{c:Loc Key=Presets_Title}" />
+            <TextBlock
+                Margin="0,0,0,12"
+                Style="{StaticResource SecondaryTextStyle}"
+                Text="{c:Loc Key=Presets_Intro}" />
+
+            <InfoBar
+                Title="{c:Loc Key=Presets_AlignTitle}"
+                Margin="0,0,0,8"
+                IsClosable="False"
+                IsOpen="{x:Bind ViewModel.CanAlign, Mode=OneWay}"
+                Message="{x:Bind ViewModel.AlignMessage, Mode=OneWay}">
+                <InfoBar.ActionButton>
+                    <Button
+                        AutomationProperties.AutomationId="Align"
+                        Command="{x:Bind ViewModel.AlignCommand}"
+                        Content="{c:Loc Key=Presets_Align}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+
+            <ItemsView
+                x:Name="CardsView"
+                AutomationProperties.AutomationId="PresetCards"
+                AutomationProperties.Name="{c:Loc Key=Presets_Cards}"
+                ItemsSource="{x:Bind ViewModel.Cards}"
+                Loaded="OnCardsLoaded"
+                SelectionChanged="OnCardSelected"
+                SelectionMode="Single">
+                <ItemsView.Layout>
+                    <UniformGridLayout
+                        ItemsStretch="Fill"
+                        MaximumRowsOrColumns="4"
+                        MinColumnSpacing="8"
+                        MinItemHeight="160"
+                        MinItemWidth="196"
+                        MinRowSpacing="8" />
+                </ItemsView.Layout>
+                <ItemsView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PresetCard">
+                        <ItemContainer AutomationProperties.HelpText="{x:Bind Description}" AutomationProperties.Name="{x:Bind Name}">
+                            <Grid
+                                Padding="16"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource ControlCornerRadius}"
+                                RowSpacing="6">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Name}" />
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Style="{StaticResource SecondaryCaptionStyle}"
+                                    Text="{x:Bind Description}" />
+                                <StackPanel
+                                    Grid.Row="2"
+                                    Orientation="Horizontal"
+                                    Spacing="6"
+                                    Visibility="{x:Bind IsActive, Mode=OneWay}">
+                                    <FontIcon
+                                        FontSize="12"
+                                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                        Glyph="&#xE73E;" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Text="{c:Loc Key=Presets_Active}" />
+                                </StackPanel>
+                            </Grid>
+                        </ItemContainer>
+                    </DataTemplate>
+                </ItemsView.ItemTemplate>
+            </ItemsView>
+
+            <StackPanel Spacing="{StaticResource CardSpacing}" Visibility="{x:Bind ViewModel.IsCustomSelected, Mode=OneWay}">
+                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{c:Loc Key=Presets_CurrentCustom}" />
+                <tk:SettingsCard Header="{x:Bind ViewModel.CurrentCombination, Mode=OneWay}">
+                    <Button
+                        AutomationProperties.AutomationId="SavePreset"
+                        Command="{x:Bind ViewModel.SaveCurrentCommand}"
+                        Content="{c:Loc Key=Presets_SaveCurrent}" />
+                </tk:SettingsCard>
+                <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{c:Loc Key=Presets_Saved}" />
+                <TextBlock
+                    Style="{StaticResource SecondaryTextStyle}"
+                    Text="{c:Loc Key=Presets_SavedEmpty}"
+                    Visibility="{x:Bind c:Ui.VisibleIfNone(ViewModel.Saved.Count), Mode=OneWay}" />
+                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Saved}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Spacing="4" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SavedPresetItem">
+                            <tk:SettingsCard Header="{x:Bind Name}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button
+                                        Command="{x:Bind Use}"
+                                        CommandParameter="{x:Bind}"
+                                        Content="{c:Loc Key=Presets_Use}"
+                                        IsEnabled="{x:Bind CanEdit}" />
+                                    <Button
+                                        AutomationProperties.Name="{c:Loc Key=Common_More}"
+                                        Style="{StaticResource IconButtonStyle}"
+                                        ToolTipService.ToolTip="{c:Loc Key=Common_More}">
+                                        <FontIcon FontSize="14" Glyph="&#xE712;" />
+                                        <Button.Flyout>
+                                            <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                                <MenuFlyoutItem
+                                                    Command="{x:Bind Rename}"
+                                                    CommandParameter="{x:Bind}"
+                                                    Text="{c:Loc Key=Presets_Rename}" />
+                                                <MenuFlyoutItem
+                                                    Command="{x:Bind Export}"
+                                                    CommandParameter="{x:Bind}"
+                                                    Text="{c:Loc Key=Presets_Export}" />
+                                                <MenuFlyoutItem
+                                                    Command="{x:Bind Delete}"
+                                                    CommandParameter="{x:Bind}"
+                                                    Text="{c:Loc Key=Presets_Delete}" />
+                                            </MenuFlyout>
+                                        </Button.Flyout>
+                                    </Button>
+                                </StackPanel>
+                            </tk:SettingsCard>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </StackPanel>
+
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{c:Loc Key=Presets_Preview}" />
+            <TextBlock
+                Margin="0,0,0,8"
+                AutomationProperties.AutomationId="PreviewText"
+                Style="{StaticResource SecondaryTextStyle}"
+                Text="{x:Bind ViewModel.PreviewText, Mode=OneWay}" />
+            <StackPanel Spacing="{StaticResource CardSpacing}" Visibility="{x:Bind ViewModel.HasOtherPolicies, Mode=OneWay}">
+                <tk:SettingsCard Description="{c:Loc Key=Presets_OtherPoliciesDescription}" Header="{c:Loc Key=Presets_OtherPolicies}">
+                    <CheckBox
+                        MinWidth="0"
+                        AutomationProperties.AutomationId="ResetOthers"
+                        Content="{c:Loc Key=Presets_ResetOthers}"
+                        IsChecked="{x:Bind ViewModel.ResetOthers, Mode=TwoWay}" />
+                </tk:SettingsCard>
+                <TextBlock
+                    Margin="16,4,16,12"
+                    Style="{StaticResource SecondaryTextStyle}"
+                    Text="{x:Bind ViewModel.OtherPolicies, Mode=OneWay}" />
+            </StackPanel>
+            <c:ChangeList Rows="{x:Bind ViewModel.Preview}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

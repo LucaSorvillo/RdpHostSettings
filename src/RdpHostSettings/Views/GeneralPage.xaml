@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="RdpHostSettings.Views.GeneralPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:RdpHostSettings.Controls"
+    xmlns:tk="using:CommunityToolkit.WinUI.Controls">
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource PagePanelStyle}">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{c:Loc Key=General_Title}" />
+
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{c:Loc Key=General_SectionRemoteDesktop}" />
+            <tk:SettingsCard
+                Description="{x:Bind ViewModel.RemoteDesktopDescription, Mode=OneWay}"
+                Header="{c:Loc Key=Switch_Enabled}"
+                IsEnabled="{x:Bind ViewModel.CanChangeRemoteDesktop, Mode=OneWay}">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE8AF;" />
+                </tk:SettingsCard.HeaderIcon>
+                <ToggleSwitch
+                    AutomationProperties.AutomationId="RemoteDesktop"
+                    IsOn="{x:Bind ViewModel.IsRemoteDesktopOn, Mode=TwoWay}"
+                    OffContent="{c:Loc Key=Switch_Off}"
+                    OnContent="{c:Loc Key=Switch_On}" />
+            </tk:SettingsCard>
+            <tk:SettingsCard
+                Description="{x:Bind ViewModel.NlaDescription, Mode=OneWay}"
+                Header="{c:Loc Key=General_Nla}"
+                IsEnabled="{x:Bind ViewModel.CanChangeNla, Mode=OneWay}">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE72E;" />
+                </tk:SettingsCard.HeaderIcon>
+                <ToggleSwitch
+                    AutomationProperties.AutomationId="Nla"
+                    IsOn="{x:Bind ViewModel.IsNlaOn, Mode=TwoWay}"
+                    OffContent="{c:Loc Key=Switch_Off}"
+                    OnContent="{c:Loc Key=Switch_On}" />
+            </tk:SettingsCard>
+            <tk:SettingsCard Description="{c:Loc Key=General_PortDescription}" Header="{c:Loc Key=General_Port}">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE968;" />
+                </tk:SettingsCard.HeaderIcon>
+                <TextBlock Text="{x:Bind ViewModel.Port, Mode=OneWay}" />
+            </tk:SettingsCard>
+
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{c:Loc Key=General_SectionStatus}" />
+            <tk:SettingsCard Description="{c:Loc Key=General_ActivePresetDescription}" Header="{c:Loc Key=General_ActivePreset}">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE9E9;" />
+                </tk:SettingsCard.HeaderIcon>
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        AutomationProperties.AutomationId="ActivePreset"
+                        Text="{x:Bind ViewModel.ActivePreset, Mode=OneWay}" />
+                    <Button Command="{x:Bind ViewModel.OpenPresetsCommand}" Content="{c:Loc Key=General_OpenPresets}" />
+                </StackPanel>
+            </tk:SettingsCard>
+            <tk:SettingsCard Description="{c:Loc Key=General_ServiceDescription}" Header="{c:Loc Key=General_Service}">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE912;" />
+                </tk:SettingsCard.HeaderIcon>
+                <TextBlock Text="{x:Bind ViewModel.ServiceState, Mode=OneWay}" />
+            </tk:SettingsCard>
+            <tk:SettingsCard Description="{c:Loc Key=General_RestartDescription}" Header="{c:Loc Key=General_Restart}">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE777;" />
+                </tk:SettingsCard.HeaderIcon>
+                <TextBlock Text="{x:Bind ViewModel.RestartState, Mode=OneWay}" />
+            </tk:SettingsCard>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

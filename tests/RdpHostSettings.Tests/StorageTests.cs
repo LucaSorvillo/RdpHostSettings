@@ -126,6 +126,39 @@ public class StorageTests
         Assert.Contains(new IgnoredValue(new ValueId(TestPc.WinStations, "PortNumber"), IgnoredReason.NotInCatalog), result.Ignored);
         Assert.Contains(new IgnoredValue(new ValueId(TestPc.SystemProfile, "SystemResponsiveness"), IgnoredReason.InvalidData), result.Ignored);
         Assert.Contains(new IgnoredValue(TestPc.Ts("MaxMonitors"), IgnoredReason.NotInCatalog), result.Ignored);
+        Assert.True(result.HasIgnoredSwitches);
+    }
+
+    [Fact]
+    public void Importing_does_not_report_policies_that_were_not_configured()
+    {
+        var json = BackupStore.Export(new TestPc("betterrdp-gaming").Session.Backups.Initial!);
+        Assert.Empty(StateFile.Import("file", json, TestPc.Catalog).Ignored);
+    }
+
+    [Fact]
+    public void The_session_adds_what_it_imports_without_overwriting_anything()
+    {
+        var pc = new TestPc("betterrdp-gaming");
+        var backup = pc.Session.Import(BackupStore.Export(pc.Session.Backups.Initial!)).Backup!;
+        Assert.Equal(BackupKind.Imported, backup.Kind);
+        Assert.Contains(pc.Session.Backups.List(), item => item.Id == backup.Id);
+
+        var saved = pc.Session.Presets.Save("Ufficio", pc.Workspace.CapturePreset());
+        var file = PresetStore.Export(saved);
+        Assert.Equal("Ufficio (2)", pc.Session.Import(file).Preset!.Name);
+        Assert.Equal("Ufficio (3)", pc.Session.Import(file).Preset!.Name);
+        Assert.Equal("default (2)", pc.Session.Import(file.Replace("Ufficio", "default")).Preset!.Name);
+        Assert.Equal(4, pc.Session.Presets.List().Count);
+    }
+
+    [Fact]
+    public void Imported_names_are_never_empty_or_too_long()
+    {
+        var pc = new TestPc();
+        var file = PresetStore.Export(pc.Session.Presets.Save("Nome", pc.Workspace.CapturePreset()));
+        Assert.Equal("Import", pc.Session.Import(file.Replace("Nome", "  ")).Preset!.Name);
+        Assert.True(pc.Session.Import(file.Replace("Nome", new string('x', 500))).Preset!.Name.Length <= PresetStore.MaxNameLength);
     }
 
     [Theory]

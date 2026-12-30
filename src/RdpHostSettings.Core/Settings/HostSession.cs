@@ -96,6 +96,27 @@ public sealed class HostSession
         _restoring = backup;
     }
 
+    /// <summary>Aggiunge all'archivio un backup o una combinazione scelti dall'utente, con i soli valori del catalogo.</summary>
+    /// <exception cref="StateFileException">Il file non è utilizzabile.</exception>
+    public StateFileContent Import(string json)
+    {
+        var content = StateFile.Import(string.Empty, json, Workspace.Catalog);
+        if (content.Preset is { } preset)
+        {
+            // Se il nome manca o è già usato se ne trova uno libero: l'importazione non sovrascrive nulla.
+            var baseName = preset.Name.Trim() is { Length: > 0 } text ? text[..Math.Min(text.Length, PresetStore.MaxNameLength - 5)] : "Import";
+            var name = baseName;
+            for (var copy = 2; !Presets.IsNameAvailable(name); copy++)
+            {
+                name = $"{baseName} ({copy})";
+            }
+
+            return content with { Preset = Presets.Save(name, preset.Values) };
+        }
+
+        return content with { Backup = Backups.AddImported(content.Backup!) };
+    }
+
     /// <summary>Crea un backup, scrive le modifiche in sospeso, le rilegge e restituisce l'esito riga per riga.</summary>
     /// <exception cref="InvalidOperationException">L'app è in sola lettura.</exception>
     /// <exception cref="IOException">Il backup non è riuscito: in quel caso non viene scritto nulla.</exception>

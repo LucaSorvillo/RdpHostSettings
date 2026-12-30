@@ -111,7 +111,10 @@ public static class PolicyRules
         return result;
     }
 
-    /// <summary>Le opzioni che gpedit propone quando si attiva un criterio.</summary>
+    /// <summary>
+    /// Le opzioni che gpedit propone quando si attiva un criterio. Un testo vuoto si scrive vuoto: senza, un criterio
+    /// fatto solo di testi non si distinguerebbe da "Non configurata".
+    /// </summary>
     public static Dictionary<string, RegistryData?> DefaultOptions(PolicyDefinition policy) =>
         policy.Elements.ToDictionary(element => element.Id, DefaultOption);
 
@@ -119,7 +122,7 @@ public static class PolicyRules
     {
         ChoiceElement choice => choice.DefaultItem.Data,
         NumberElement number => RegistryData.DWord(number.Default),
-        TextElement { Default.Length: > 0 } text => RegistryData.Text(text.Default, text.IsExpandable),
+        TextElement text => RegistryData.Text(text.Default, text.IsExpandable),
         _ => null,
     };
 

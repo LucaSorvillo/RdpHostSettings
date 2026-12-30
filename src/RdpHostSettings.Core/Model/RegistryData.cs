@@ -89,6 +89,7 @@ public sealed class RegistryData : IEquatable<RegistryData>
     {
         uint number => string.Create(CultureInfo.InvariantCulture, $"0x{number:x8} ({number})"),
         ulong number => string.Create(CultureInfo.InvariantCulture, $"0x{number:x16} ({number})"),
+        string { Length: 0 } => "\"\"",
         string[] lines => string.Join(' ', lines),
         byte[] bytes => string.Join(' ', bytes.Select(b => b.ToString("x2", CultureInfo.InvariantCulture))),
         _ => (string)Value,

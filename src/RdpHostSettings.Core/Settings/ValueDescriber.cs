@@ -48,7 +48,7 @@ public sealed class ValueDescriber(SettingsCatalog catalog, PolicyCatalog polici
         var name = StateName(status.State);
         return status.State switch
         {
-            PolicyState.Enabled when element is not null && state.Effective is { } data => new ValueText($"{name}: {OptionName(element, data)}", data.ToString()),
+            PolicyState.Enabled when element is not null && state.Effective is { } data => WithOption(name, OptionName(element, data), data),
             PolicyState.Unknown when state.Effective is { } data => new ValueText(Unexpected(data)),
             _ => new ValueText(name, state.Effective?.ToString()),
         };
@@ -124,6 +124,9 @@ public sealed class ValueDescriber(SettingsCatalog catalog, PolicyCatalog polici
         NumberElement number => data.Number is { } value && value >= number.Min && value <= number.Max,
         _ => data.Value is string,
     };
+
+    private static ValueText WithOption(string state, string option, RegistryData data) =>
+        new($"{state}: {option}", option == data.ToString() ? null : data.ToString());
 
     private static string Plain(RegistryData data) => data.Number is { } number ? number.ToString() : data.ToString();
 }

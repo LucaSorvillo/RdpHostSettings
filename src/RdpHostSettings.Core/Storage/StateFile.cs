@@ -53,7 +53,7 @@ internal static class StateFile
 
         // Desktop remoto e NLA non sono nel catalogo: un file importato non li può cambiare.
         return content.Backup is { } backup
-            ? content with { Backup = backup with { Kind = BackupKind.Imported, Switches = null } }
+            ? content with { Backup = backup with { Kind = BackupKind.Imported, Switches = null }, HasIgnoredSwitches = backup.Switches is not null }
             : content;
     }
 
@@ -87,9 +87,10 @@ internal static class StateFile
         {
             var valueId = new ValueId(value.Key, value.Name);
             IgnoredReason? reason;
+            ValueState? state = null;
             try
             {
-                var state = new ValueState(ToData(value), value.LocalPolicy is { } local ? ToEntry(local) : null);
+                state = new ValueState(ToData(value), value.LocalPolicy is { } local ? ToEntry(local) : null);
                 reason = accept?.Invoke(valueId, state);
                 if (reason is null)
                 {
@@ -106,7 +107,8 @@ internal static class StateFile
                 reason = IgnoredReason.InvalidData;
             }
 
-            if (reason is { } why)
+            // I backup dell'app elencano anche i criteri non configurati: se sono fuori dal catalogo non c'è nulla da segnalare.
+            if (reason is { } why && !(why == IgnoredReason.NotInCatalog && state == ValueState.Absent))
             {
                 ignored.Add(new IgnoredValue(valueId, why));
             }
@@ -209,7 +211,11 @@ public enum IgnoredReason
 public sealed record IgnoredValue(ValueId Id, IgnoredReason Reason);
 
 /// <summary>Il contenuto di un file: un backup oppure un preset, mai tutti e due.</summary>
-public sealed record StateFileContent(Backup? Backup, Preset? Preset, IReadOnlyList<IgnoredValue> Ignored);
+public sealed record StateFileContent(Backup? Backup, Preset? Preset, IReadOnlyList<IgnoredValue> Ignored)
+{
+    /// <summary>Il file conteneva anche Desktop remoto e NLA, che non si importano.</summary>
+    public bool HasIgnoredSwitches { get; init; }
+}
 
 public enum StateFileError
 {

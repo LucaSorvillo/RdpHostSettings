@@ -55,6 +55,17 @@ public class RealPolicyDefinitionsTests
         Assert.All(policies.Policies, policy => Assert.Equal(strings[references[policy.Name]["$(string.".Length..^1]], policy.DisplayName));
     }
 
+    [RealFilesFact]
+    public void The_root_of_gpedit_is_read_from_its_resources()
+    {
+        Assert.Equal(["Computer Configuration", "Administrative Templates"], GpeditRoot.Read("en-US"));
+        Assert.Equal(["Computer Configuration", "Administrative Templates"], GpeditRoot.Read("xx-XX"));
+        if (File.Exists(Path.Combine(Environment.SystemDirectory, "it-IT", "gpedit.dll.mui")))
+        {
+            Assert.Equal(["Configurazione computer", "Modelli amministrativi"], GpeditRoot.Read("it-IT"));
+        }
+    }
+
     [Theory]
     [MemberData(nameof(Languages))]
     public void Every_policy_is_complete(string language)
@@ -71,16 +82,10 @@ public class RealPolicyDefinitionsTests
             Assert.DoesNotContain("$(", policy.DisplayName + policy.Explanation + policy.SupportedOn + string.Concat(policy.Category.Path));
             Assert.All(policy.Elements.OfType<ChoiceElement>(), choice => Assert.All(choice.Items, item => Assert.DoesNotContain("$(", item.DisplayName)));
 
-            // Ogni stato si scrive e si rilegge uguale.
+            // Ogni stato si scrive e si rilegge uguale, anche con le sole opzioni proposte all'inizio.
             foreach (var state in new[] { PolicyState.NotConfigured, PolicyState.Enabled, PolicyState.Disabled })
             {
-                var options = PolicyRules.DefaultOptions(policy);
-                foreach (var element in policy.Elements.OfType<TextElement>().Where(element => options[element.Id] is null))
-                {
-                    options[element.Id] = RegistryData.Text("prova");
-                }
-
-                var values = PolicyRules.Compose(policy, state, options);
+                var values = PolicyRules.Compose(policy, state, PolicyRules.DefaultOptions(policy));
                 Assert.True(PolicyRules.Evaluate(policy, id => values[id]).State == state, $"{policy.Name}: {state}");
             }
         });

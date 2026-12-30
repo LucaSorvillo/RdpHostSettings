@@ -14,10 +14,6 @@ public class PolicyRulesTests
     {
         var policy = TestPc.Policy(name);
         var options = PolicyRules.DefaultOptions(policy);
-        if (name == "TEST_TEXTS")
-        {
-            options["TEST_TEXTS_PATH"] = RegistryData.Text(@"C:\prova.exe");
-        }
 
         Assert.Equal(PolicyState.NotConfigured, RoundTrip(policy, PolicyState.NotConfigured, options).State);
         Assert.Equal(PolicyState.Disabled, RoundTrip(policy, PolicyState.Disabled, options).State);

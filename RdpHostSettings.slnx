@@ -5,6 +5,9 @@
     <Platform Name="x64" />
   </Configurations>
   <Folder Name="/src/">
+    <Project Path="src/RdpHostSettings/RdpHostSettings.csproj">
+      <Platform Project="x64" />
+    </Project>
     <Project Path="src/RdpHostSettings.Core/RdpHostSettings.Core.csproj">
       <Platform Project="x64" />
     </Project>
