@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.9.0</Version>
+    <Product>RDP Host Settings</Product>
+    <Authors>LucaSorvillo</Authors>
+    <Company>LucaSorvillo</Company>
+    <Copyright>© 2026 LucaSorvillo</Copyright>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Platforms>x64</Platforms>
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
+    <!-- I percorsi del PC di sviluppo non devono finire nei file compilati. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/src/</PathMap>
+  </PropertyGroup>
+</Project>

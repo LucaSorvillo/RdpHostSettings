@@ -1,0 +1,55 @@
+{
+  "name": {
+    "it": "Valori misti",
+    "en": "Mixed values"
+  },
+  "system": {
+    "productName": "Windows 11 Pro",
+    "editionId": "Professional",
+    "version": "26H2",
+    "build": 26300,
+    "isRemoteSession": true,
+    "isAdministrator": true
+  },
+  "remoteDesktop": {
+    "isEnabled": true,
+    "isNlaRequired": false,
+    "port": 3389,
+    "serviceState": "running",
+    "isEnabledByPolicy": false,
+    "isNlaByPolicy": false
+  },
+  "keys": [
+    "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations",
+    "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp",
+    "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+    "SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+    "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\\Client",
+    "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services"
+  ],
+  "values": [
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "AVCHardwareEncodePreferred", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "bEnumerateHWBeforeSW", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "VGOptimization_CaptureFrameRate", "type": "REG_DWORD", "value": 60 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "VGOptimization_CompressionRatio", "type": "REG_DWORD", "value": 2 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "SelectTransport", "type": "REG_DWORD", "value": 2 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "AVC444ModePreferred", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "MaxMonitors", "type": "REG_DWORD", "value": 2 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "fNoRemoteDesktopWallpaper", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "ImageQuality", "type": "REG_DWORD", "value": 3 },
+    { "key": "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations", "name": "DWMFRAMEINTERVAL", "type": "REG_DWORD", "value": 15 },
+    { "key": "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp", "name": "InteractiveDelay", "type": "REG_DWORD", "value": 50 },
+    { "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "name": "SystemResponsiveness", "type": "REG_DWORD", "value": 10 }
+  ],
+  "localPolicy": [
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "SelectTransport", "type": "REG_DWORD", "value": 2 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "ImageQuality", "type": "REG_DWORD", "value": 2 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "AVC444ModePreferred", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "MaxMonitors", "type": "REG_DWORD", "value": 2 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "fNoRemoteDesktopWallpaper", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "MaxCompressionLevel", "delete": true }
+  ],
+  "managed": [
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "ImageQuality", "type": "REG_DWORD", "value": 3 }
+  ]
+}

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  File di prova scritto per questo progetto. Non contiene testi di Microsoft.
+  Riproduce le strutture che i criteri di Desktop remoto usano davvero: con e senza valore principale, elenchi,
+  numeri, testi, valori invertiti, due criteri sullo stesso valore, chiave con barra finale.
+-->
+<policyDefinitions xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions" revision="1.0" schemaVersion="1.0">
+  <policyNamespaces>
+    <target prefix="ts" namespace="Microsoft.Policies.TerminalServer" />
+    <using prefix="win" namespace="Microsoft.Policies.Windows" />
+  </policyNamespaces>
+  <resources minRequiredRevision="1.0" />
+  <supportedOn>
+    <definitions>
+      <definition name="TestSupportedOld" displayName="$(string.TestSupportedOld)" />
+    </definitions>
+  </supportedOn>
+  <categories>
+    <category name="TS_GP_NODE" displayName="$(string.TS_GP_NODE)">
+      <parentCategory ref="win:WindowsComponents" />
+    </category>
+    <category name="TS_CLIENT" displayName="$(string.TS_CLIENT)">
+      <parentCategory ref="TS_GP_NODE" />
+    </category>
+    <category name="TS_TERMINAL_SERVER" displayName="$(string.TS_TERMINAL_SERVER)">
+      <parentCategory ref="TS_GP_NODE" />
+    </category>
+    <category name="TEST_GRAPHICS" displayName="$(string.TEST_GRAPHICS)">
+      <parentCategory ref="ts:TS_TERMINAL_SERVER" />
+    </category>
+    <category name="TEST_GRAPHICS_OLD" displayName="$(string.TEST_GRAPHICS_OLD)">
+      <parentCategory ref="TEST_GRAPHICS" />
+    </category>
+  </categories>
+  <policies>
+    <policy name="TEST_TRANSPORT" class="Machine" displayName="$(string.TEST_TRANSPORT)" explainText="$(string.TEST_TRANSPORT_Help)" presentation="$(presentation.TEST_TRANSPORT)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services">
+      <parentCategory ref="TS_TERMINAL_SERVER" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <elements>
+        <enum id="TEST_TRANSPORT_LIST" valueName="SelectTransport" required="true">
+          <item displayName="$(string.TEST_TRANSPORT_TCP)"><value><decimal value="1" /></value></item>
+          <item displayName="$(string.TEST_TRANSPORT_BOTH)"><value><decimal value="2" /></value></item>
+        </enum>
+      </elements>
+    </policy>
+    <policy name="TEST_VIRTUAL_A" class="Machine" displayName="$(string.TEST_VIRTUAL_A)" explainText="$(string.TEST_HELP)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" valueName="fEnableVirtualizedGraphics">
+      <parentCategory ref="TEST_GRAPHICS" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="TEST_VIRTUAL_B" class="Machine" displayName="$(string.TEST_VIRTUAL_B)" explainText="$(string.TEST_HELP)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" valueName="fEnableVirtualizedGraphics">
+      <parentCategory ref="TEST_GRAPHICS_OLD" />
+      <supportedOn ref="TestSupportedOld" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="TEST_COMPRESSION" class="Machine" displayName="$(string.TEST_COMPRESSION)" explainText="$(string.TEST_HELP)" presentation="$(presentation.TEST_COMPRESSION)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services">
+      <parentCategory ref="TEST_GRAPHICS" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <elements>
+        <enum id="TEST_COMPRESSION_LIST" valueName="MaxCompressionLevel" required="true">
+          <item displayName="$(string.TEST_LEVEL_0)"><value><decimal value="0" /></value></item>
+          <item displayName="$(string.TEST_LEVEL_1)"><value><decimal value="1" /></value></item>
+          <item displayName="$(string.TEST_LEVEL_2)"><value><decimal value="2" /></value></item>
+          <item displayName="$(string.TEST_LEVEL_3)"><value><decimal value="3" /></value></item>
+        </enum>
+      </elements>
+    </policy>
+    <policy name="TEST_AVC444" class="Machine" displayName="$(string.TEST_AVC444)" explainText="$(string.TEST_HELP)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" valueName="AVC444ModePreferred">
+      <parentCategory ref="TEST_GRAPHICS" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="TEST_CAPTURE" class="Machine" displayName="$(string.TEST_CAPTURE)" explainText="$(string.TEST_HELP)" presentation="$(presentation.TEST_CAPTURE)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\">
+      <parentCategory ref="TEST_GRAPHICS_OLD" />
+      <supportedOn ref="TestSupportedOld" />
+      <elements>
+        <enum id="TEST_CAPTURE_RATE" valueName="VGOptimization_CaptureFrameRate" required="true">
+          <item displayName="$(string.TEST_HIGHEST)"><value><decimal value="1" /></value></item>
+          <item displayName="$(string.TEST_MEDIUM)"><value><decimal value="2" /></value></item>
+          <item displayName="$(string.TEST_LOWEST)"><value><decimal value="3" /></value></item>
+        </enum>
+        <enum id="TEST_CAPTURE_QUALITY" valueName="VGOptimization_CompressionRatio" required="true">
+          <item displayName="$(string.TEST_HIGHEST)"><value><decimal value="1" /></value></item>
+          <item displayName="$(string.TEST_MEDIUM)"><value><decimal value="2" /></value></item>
+          <item displayName="$(string.TEST_LOWEST)"><value><decimal value="3" /></value></item>
+        </enum>
+      </elements>
+    </policy>
+    <policy name="TEST_QUALITY" class="Machine" displayName="$(string.TEST_QUALITY)" explainText="$(string.TEST_HELP)" presentation="$(presentation.TEST_QUALITY)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services">
+      <parentCategory ref="TEST_GRAPHICS" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <elements>
+        <enum id="TEST_QUALITY_LIST" valueName="ImageQuality" required="true">
+          <item displayName="$(string.TEST_QUALITY_1)"><value><decimal value="1" /></value></item>
+          <item displayName="$(string.TEST_QUALITY_2)"><value><decimal value="2" /></value></item>
+          <item displayName="$(string.TEST_QUALITY_3)"><value><decimal value="3" /></value></item>
+          <item displayName="$(string.TEST_QUALITY_4)"><value><decimal value="4" /></value></item>
+        </enum>
+      </elements>
+    </policy>
+    <policy name="TS_MAXMONITOR" class="Machine" displayName="$(string.TEST_MONITORS)" explainText="$(string.TEST_HELP)" presentation="$(presentation.TEST_MONITORS)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services">
+      <parentCategory ref="TEST_GRAPHICS" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <elements>
+        <decimal id="TEST_MONITORS_COUNT" valueName="MaxMonitors" required="true" minValue="1" maxValue="16" />
+      </elements>
+    </policy>
+    <policy name="TEST_INVERTED" class="Machine" displayName="$(string.TEST_INVERTED)" explainText="$(string.TEST_HELP)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services">
+      <parentCategory ref="TS_TERMINAL_SERVER" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <enabledList>
+        <item key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" valueName="fTestDeny"><value><decimal value="0" /></value></item>
+      </enabledList>
+      <disabledList>
+        <item key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" valueName="fTestDeny"><value><decimal value="1" /></value></item>
+      </disabledList>
+    </policy>
+    <policy name="TEST_TIMEOUT" class="Both" displayName="$(string.TEST_TIMEOUT)" explainText="$(string.TEST_HELP)" presentation="$(presentation.TEST_TIMEOUT)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services">
+      <parentCategory ref="TS_TERMINAL_SERVER" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <disabledList>
+        <item key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" valueName="TestTimeout"><value><string>0</string></value></item>
+      </disabledList>
+      <elements>
+        <enum id="TEST_TIMEOUT_LIST" valueName="TestTimeout" required="true">
+          <item displayName="$(string.TEST_NEVER)"><value><decimal value="0" /></value></item>
+          <item displayName="$(string.TEST_MINUTE)"><value><decimal value="60000" /></value></item>
+        </enum>
+      </elements>
+    </policy>
+    <policy name="TEST_TEXTS" class="Machine" displayName="$(string.TEST_TEXTS)" explainText="$(string.TEST_HELP)" presentation="$(presentation.TEST_TEXTS)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" valueName="fTestTexts">
+      <parentCategory ref="TS_TERMINAL_SERVER" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <enabledValue><decimal value="0" /></enabledValue>
+      <elements>
+        <text id="TEST_TEXTS_PATH" valueName="TestPath" required="true" maxLength="128" />
+        <text id="TEST_TEXTS_FOLDER" valueName="TestFolder" expandable="true" />
+      </elements>
+    </policy>
+    <policy name="TEST_NO_VALUES" class="Machine" displayName="$(string.TEST_NO_VALUES)" explainText="$(string.TEST_HELP)" key="Software\Microsoft\Windows\CurrentVersion\Policies\TestExplorer" valueName="fTestHide">
+      <parentCategory ref="TS_TERMINAL_SERVER" />
+      <supportedOn ref="win:TestSupportedNew" />
+    </policy>
+    <policy name="TEST_SORTED" class="Machine" displayName="$(string.TEST_SORTED)" explainText="$(string.TEST_HELP)" presentation="$(presentation.TEST_SORTED)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services">
+      <parentCategory ref="TS_TERMINAL_SERVER" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <elements>
+        <enum id="TEST_SORTED_LIST" valueName="TestDrive">
+          <item displayName="$(string.TEST_DRIVE_Z)"><value><string>Z:</string></value></item>
+          <item displayName="$(string.TEST_DRIVE_G)"><value><string>G:</string></value></item>
+        </enum>
+      </elements>
+    </policy>
+    <policy name="TEST_UNSUPPORTED" class="Machine" displayName="$(string.TEST_UNSUPPORTED)" explainText="$(string.TEST_HELP)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" valueName="fTestUnsupported">
+      <parentCategory ref="TS_TERMINAL_SERVER" />
+      <supportedOn ref="win:TestSupportedNew" />
+      <elements>
+        <list id="TEST_UNSUPPORTED_LIST" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\TestList" />
+      </elements>
+    </policy>
+    <policy name="TEST_USER_ONLY" class="User" displayName="$(string.TEST_HIDDEN)" explainText="$(string.TEST_HELP)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" valueName="fTestUser">
+      <parentCategory ref="TS_TERMINAL_SERVER" />
+      <supportedOn ref="win:TestSupportedNew" />
+    </policy>
+    <policy name="TEST_CLIENT_ONLY" class="Machine" displayName="$(string.TEST_HIDDEN)" explainText="$(string.TEST_HELP)" key="SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" valueName="fTestClient">
+      <parentCategory ref="TS_CLIENT" />
+      <supportedOn ref="win:TestSupportedNew" />
+    </policy>
+  </policies>
+</policyDefinitions>

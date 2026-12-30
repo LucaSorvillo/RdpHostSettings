@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>RdpHostSettings.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Catalog\catalog.json" LogicalName="catalog.json" />
+    <EmbeddedResource Include="Localization\strings.*.json" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="Simulation\Scenarios\*.json" LogicalName="scenario.%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="RdpHostSettings.Tests" />
+  </ItemGroup>
+</Project>

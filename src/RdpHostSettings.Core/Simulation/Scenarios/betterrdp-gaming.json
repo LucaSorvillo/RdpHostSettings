@@ -1,0 +1,68 @@
+{
+  "name": {
+    "it": "BetterRDP gaming",
+    "en": "BetterRDP gaming"
+  },
+  "system": {
+    "productName": "Windows 11 Pro",
+    "editionId": "Professional",
+    "version": "26H2",
+    "build": 26300,
+    "isRemoteSession": false,
+    "isAdministrator": true
+  },
+  "remoteDesktop": {
+    "isEnabled": true,
+    "isNlaRequired": true,
+    "port": 3389,
+    "serviceState": "running",
+    "isEnabledByPolicy": false,
+    "isNlaByPolicy": false
+  },
+  "keys": [
+    "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations",
+    "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp",
+    "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+    "SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+    "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\\Client",
+    "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+    "SYSTEM\\CurrentControlSet\\Services\\TermDD"
+  ],
+  "values": [
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "SelectTransport", "type": "REG_DWORD", "value": 0 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "fEnableVirtualizedGraphics", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "fEnableRemoteFXAdvancedRemoteApp", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "MaxCompressionLevel", "type": "REG_DWORD", "value": 4 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "VisualExperiencePolicy", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "GraphicsProfile", "type": "REG_DWORD", "value": 2 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "bEnumerateHWBeforeSW", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "AVC444ModePreferred", "type": "REG_DWORD", "value": 0 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "AVCHardwareEncodePreferred", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "VGOptimization_CaptureFrameRate", "type": "REG_DWORD", "value": 60 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "VGOptimization_CompressionRatio", "type": "REG_DWORD", "value": 4 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "ImageQuality", "type": "REG_DWORD", "value": 2 },
+    { "key": "SYSTEM\\CurrentControlSet\\Services\\TermDD", "name": "FlowControlDisable", "type": "REG_DWORD", "value": 1 },
+    { "key": "SYSTEM\\CurrentControlSet\\Services\\TermDD", "name": "FlowControlDisplayBandwidth", "type": "REG_DWORD", "value": 32 },
+    { "key": "SYSTEM\\CurrentControlSet\\Services\\TermDD", "name": "FlowControlChannelBandwidth", "type": "REG_DWORD", "value": 144 },
+    { "key": "SYSTEM\\CurrentControlSet\\Services\\TermDD", "name": "FlowControlChargePostCompression", "type": "REG_DWORD", "value": 0 },
+    { "key": "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations", "name": "DWMFRAMEINTERVAL", "type": "REG_DWORD", "value": 8 },
+    { "key": "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp", "name": "InteractiveDelay", "type": "REG_DWORD", "value": 0 },
+    { "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "name": "SystemResponsiveness", "type": "REG_DWORD", "value": 20 },
+    { "key": "SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters", "name": "DisableBandwidthThrottling", "type": "REG_DWORD", "value": 1 },
+    { "key": "SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters", "name": "DisableLargeMtu", "type": "REG_DWORD", "value": 0 }
+  ],
+  "localPolicy": [
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "SelectTransport", "type": "REG_DWORD", "value": 0 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "fEnableVirtualizedGraphics", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "fEnableRemoteFXAdvancedRemoteApp", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "MaxCompressionLevel", "type": "REG_DWORD", "value": 4 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "VisualExperiencePolicy", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "GraphicsProfile", "type": "REG_DWORD", "value": 2 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "bEnumerateHWBeforeSW", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "AVC444ModePreferred", "type": "REG_DWORD", "value": 0 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "AVCHardwareEncodePreferred", "type": "REG_DWORD", "value": 1 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "VGOptimization_CaptureFrameRate", "type": "REG_DWORD", "value": 60 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "VGOptimization_CompressionRatio", "type": "REG_DWORD", "value": 4 },
+    { "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "ImageQuality", "type": "REG_DWORD", "value": 2 }
+  ]
+}

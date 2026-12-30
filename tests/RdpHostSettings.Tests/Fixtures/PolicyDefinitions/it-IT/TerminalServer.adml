@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File di prova scritto per questo progetto. Non contiene testi di Microsoft. -->
+<policyDefinitionResources xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions" revision="1.0" schemaVersion="1.0">
+  <displayName>Test</displayName>
+  <description>Test</description>
+  <resources>
+    <stringTable>
+      <string id="TestSupportedOld">Supportato solo da un vecchio Windows di prova</string>
+      <string id="TS_GP_NODE">Prova remota</string>
+      <string id="TS_CLIENT">Client di prova</string>
+      <string id="TS_TERMINAL_SERVER">Host di prova</string>
+      <string id="TEST_GRAPHICS">Grafica di prova</string>
+      <string id="TEST_GRAPHICS_OLD">Vecchia grafica di prova</string>
+      <string id="TEST_TRANSPORT">Scegli il trasporto di prova</string>
+      <string id="TEST_TRANSPORT_Help">
+        Primo paragrafo.
+
+
+        Secondo paragrafo.
+      </string>
+      <string id="TEST_TRANSPORT_TCP">Solo TCP</string>
+      <string id="TEST_TRANSPORT_BOTH">UDP e TCP</string>
+      <string id="TEST_HELP">Spiegazione del criterio di prova.</string>
+      <string id="TEST_VIRTUAL_A">Grafica virtuale, nuova</string>
+      <string id="TEST_VIRTUAL_B">Grafica virtuale, vecchia</string>
+      <string id="TEST_COMPRESSION">Compressione di prova</string>
+      <string id="TEST_LEVEL_0">Nessuna</string>
+      <string id="TEST_LEVEL_1">Leggera</string>
+      <string id="TEST_LEVEL_2">Bilanciata</string>
+      <string id="TEST_LEVEL_3">Forte</string>
+      <string id="TEST_AVC444">Preferisci il colore pieno</string>
+      <string id="TEST_CAPTURE">Cattura di prova</string>
+      <string id="TEST_HIGHEST">Massima</string>
+      <string id="TEST_MEDIUM">Intermedia</string>
+      <string id="TEST_LOWEST">Minima</string>
+      <string id="TEST_QUALITY">Qualità di prova</string>
+      <string id="TEST_QUALITY_1">Perfetta</string>
+      <string id="TEST_QUALITY_2">Buona</string>
+      <string id="TEST_QUALITY_3">Discreta</string>
+      <string id="TEST_QUALITY_4">Scarsa</string>
+      <string id="TEST_MONITORS">Limita i monitor di prova</string>
+      <string id="TEST_INVERTED">Consenti le connessioni di prova</string>
+      <string id="TEST_TIMEOUT">Limite di tempo di prova</string>
+      <string id="TEST_NEVER">Mai</string>
+      <string id="TEST_MINUTE">1 minuto</string>
+      <string id="TEST_TEXTS">Avvia un programma di prova</string>
+      <string id="TEST_SORTED">Scegli un'unità di prova</string>
+      <string id="TEST_DRIVE_Z">Unità Z</string>
+      <string id="TEST_DRIVE_G">Unità G</string>
+      <string id="TEST_UNSUPPORTED">Elenco di prova</string>
+      <string id="TEST_HIDDEN">Non è un criterio dell'host</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="TEST_TRANSPORT">
+        <text>Scegli un trasporto.</text>
+        <dropdownList refId="TEST_TRANSPORT_LIST" noSort="true" defaultItem="1">Trasporto:</dropdownList>
+      </presentation>
+      <presentation id="TEST_COMPRESSION">
+        <dropdownList refId="TEST_COMPRESSION_LIST" noSort="true" defaultItem="2">Livello:</dropdownList>
+      </presentation>
+      <presentation id="TEST_CAPTURE">
+        <dropdownList refId="TEST_CAPTURE_RATE" noSort="true" defaultItem="0">Frequenza:</dropdownList>
+        <dropdownList refId="TEST_CAPTURE_QUALITY" noSort="true" defaultItem="0">Qualità:</dropdownList>
+      </presentation>
+      <presentation id="TEST_QUALITY">
+        <dropdownList refId="TEST_QUALITY_LIST" noSort="true" defaultItem="2">Qualità:</dropdownList>
+      </presentation>
+      <presentation id="TEST_MONITORS">
+        <decimalTextBox refId="TEST_MONITORS_COUNT" defaultValue="4" spinStep="2">Monitor</decimalTextBox>
+      </presentation>
+      <presentation id="TEST_TIMEOUT">
+        <dropdownList refId="TEST_TIMEOUT_LIST" noSort="true" defaultItem="0">Termina dopo:</dropdownList>
+      </presentation>
+      <presentation id="TEST_TEXTS">
+        <textBox refId="TEST_TEXTS_PATH"><label>Percorso del programma</label></textBox>
+        <textBox refId="TEST_TEXTS_FOLDER"><label>Cartella</label><defaultValue>%TEMP%</defaultValue></textBox>
+      </presentation>
+      <presentation id="TEST_SORTED">
+        <dropdownList refId="TEST_SORTED_LIST" defaultItem="0">Unità:</dropdownList>
+      </presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

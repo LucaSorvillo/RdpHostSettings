@@ -1,0 +1,14 @@
+{
+  "PolicyState_NotConfigured": "Non configurata",
+  "PolicyState_Enabled": "Attivata",
+  "PolicyState_Disabled": "Disattivata",
+  "PolicyState_Unknown": "Non riconosciuta",
+  "Value_Absent": "Assente",
+  "Value_Unexpected": "{0} (non previsto da Windows)",
+  "Label_NotDefinedByWindows": "Non previsto da Windows",
+  "Label_WholeComputer": "Vale per tutto il PC",
+  "Label_UncertainEffect": "Effetto incerto su Windows 11",
+  "Label_RegistryOnly": "Solo registro",
+  "Label_NotInGpedit": "Non presente in gpedit",
+  "Label_ControlledElsewhere": "Controllato da altro"
+}

@@ -146,3 +146,4 @@ Il nodo Remote Desktop Session Host contiene 85 criteri: 76 del computer, 2 di e
 - `TS_NoDisconnectMenu` e `TS_NoSecurityMenu` scrivono in `Software\Microsoft\Windows\CurrentVersion\Policies\Explorer` e non dichiarano `enabledValue`: valgono le regole predefinite (attivata = 1, disattivata = valore eliminato).
 - `TS_RDSAppX_WaitForRegistration` usa la sottochiave `AllUserInstallAgent`.
 - In diversi criteri "Disattivata" non vale 0: per esempio `TS_AUTO_RECONNECT` usa 1 e `TS_EASY_PRINT` usa 4. Il valore va sempre letto dall'ADMX.
+- `TS_DISCONNECT_ON_LOCK_POLICY` e `TS_DISCONNECT_ON_LOCK_AAD_POLICY` citano `SUPPORTED_Windows_11_0_22H2_SERVER`, che non è definito in nessun file ADMX: il loro "Supportato in" resta senza testo.

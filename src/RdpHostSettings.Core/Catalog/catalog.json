@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "source": {
+    "name": "BetterRDP",
+    "author": "Upinel",
+    "url": "https://github.com/Upinel/BetterRDP",
+    "commit": "136e037",
+    "license": "Apache-2.0"
+  },
+  "presets": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": {
+        "it": "Lo stato di Windows: criteri non configurati e valori predefiniti.",
+        "en": "The Windows state: policies not configured and default values."
+      }
+    },
+    {
+      "id": "betterrdp-standard",
+      "name": "BetterRDP standard",
+      "description": {
+        "it": "Grafica accelerata, fino a 60 fotogrammi al secondo e colore pieno (AVC 4:4:4).",
+        "en": "Accelerated graphics, up to 60 frames per second and full color (AVC 4:4:4)."
+      }
+    },
+    {
+      "id": "betterrdp-gaming",
+      "name": "BetterRDP gaming",
+      "description": {
+        "it": "Variante dello standard pensata per la reattività: senza AVC 4:4:4 e con fotogrammi più ravvicinati.",
+        "en": "A variant of standard aimed at responsiveness: no AVC 4:4:4 and a shorter frame interval."
+      }
+    }
+  ],
+  "recommendedPolicies": [
+    "TS_SERVER_WDDM_GRAPHICS_DRIVER",
+    "TS_MAXMONITOR",
+    "TS_MAXDISPLAYRES",
+    "TS_COLORDEPTH",
+    "TS_DISABLE_REMOTE_DESKTOP_WALLPAPER"
+  ],
+  "groups": [
+    {
+      "kind": "policy",
+      "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+      "settings": [
+        {
+          "name": "SelectTransport",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 0, "betterrdp-gaming": 0 },
+          "allowed": { "values": [ 0, 1, 2 ] },
+          "scope": "rdp",
+          "restart": true,
+          "note": {
+            "it": "Windows prevede solo 1 (solo TCP) e 2 (UDP o TCP). BetterRDP scrive 0.",
+            "en": "Windows only defines 1 (TCP only) and 2 (UDP or TCP). BetterRDP writes 0."
+          }
+        },
+        {
+          "name": "fEnableVirtualizedGraphics",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 1, "betterrdp-gaming": 1 },
+          "allowed": { "values": [ 0, 1 ] },
+          "scope": "rdp",
+          "restart": true
+        },
+        {
+          "name": "fEnableRemoteFXAdvancedRemoteApp",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 1, "betterrdp-gaming": 1 },
+          "allowed": { "values": [ 0, 1 ] },
+          "scope": "rdp",
+          "restart": true,
+          "note": {
+            "it": "Riguarda solo RemoteApp.",
+            "en": "Only affects RemoteApp."
+          }
+        },
+        {
+          "name": "MaxCompressionLevel",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 2, "betterrdp-gaming": 4 },
+          "allowed": { "values": [ 0, 1, 2, 3, 4 ] },
+          "scope": "rdp",
+          "restart": true,
+          "note": {
+            "it": "Windows prevede i valori da 0 a 3. BetterRDP gaming scrive 4.",
+            "en": "Windows defines the values 0 to 3. BetterRDP gaming writes 4."
+          }
+        },
+        {
+          "name": "VisualExperiencePolicy",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 1, "betterrdp-gaming": 1 },
+          "allowed": { "values": [ 1, 2 ] },
+          "scope": "rdp",
+          "uncertain": true,
+          "restart": true,
+          "note": {
+            "it": "Windows lo indica come supportato solo da Windows 7 e Windows Server 2008 R2.",
+            "en": "Windows lists it as supported only by Windows 7 and Windows Server 2008 R2."
+          }
+        },
+        {
+          "name": "GraphicsProfile",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 2, "betterrdp-gaming": 2 },
+          "allowed": { "values": [ 1, 2, 3 ] },
+          "scope": "rdp",
+          "restart": true
+        },
+        {
+          "name": "bEnumerateHWBeforeSW",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 1, "betterrdp-gaming": 1 },
+          "allowed": { "values": [ 0, 1 ] },
+          "scope": "rdp",
+          "restart": true
+        },
+        {
+          "name": "AVC444ModePreferred",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 1, "betterrdp-gaming": 0 },
+          "allowed": { "values": [ 0, 1 ] },
+          "scope": "rdp",
+          "restart": true
+        },
+        {
+          "name": "AVCHardwareEncodePreferred",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 1, "betterrdp-gaming": 1 },
+          "allowed": { "values": [ 0, 1 ] },
+          "scope": "rdp",
+          "restart": true
+        },
+        {
+          "name": "VGOptimization_CaptureFrameRate",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 60, "betterrdp-gaming": 60 },
+          "allowed": { "values": [ 1, 2, 3, 60 ] },
+          "scope": "rdp",
+          "uncertain": true,
+          "restart": true,
+          "note": {
+            "it": "Windows prevede i valori da 1 a 3 e lo indica come supportato solo da Windows 7 e Windows Server 2008 R2. BetterRDP scrive 60.",
+            "en": "Windows defines the values 1 to 3 and lists it as supported only by Windows 7 and Windows Server 2008 R2. BetterRDP writes 60."
+          }
+        },
+        {
+          "name": "VGOptimization_CompressionRatio",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 2, "betterrdp-gaming": 4 },
+          "allowed": { "values": [ 1, 2, 3, 4 ] },
+          "scope": "rdp",
+          "uncertain": true,
+          "restart": true,
+          "note": {
+            "it": "Windows prevede i valori da 1 a 3 e lo indica come supportato solo da Windows 7 e Windows Server 2008 R2. BetterRDP gaming scrive 4.",
+            "en": "Windows defines the values 1 to 3 and lists it as supported only by Windows 7 and Windows Server 2008 R2. BetterRDP gaming writes 4."
+          }
+        },
+        {
+          "name": "ImageQuality",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 3, "betterrdp-gaming": 2 },
+          "allowed": { "values": [ 1, 2, 3, 4 ] },
+          "scope": "rdp",
+          "restart": true,
+          "note": {
+            "it": "Il numero più basso è la qualità più alta: 1 è senza perdita, 4 è bassa.",
+            "en": "The lowest number is the highest quality: 1 is lossless, 4 is low."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "registry",
+      "key": "SYSTEM\\CurrentControlSet\\Services\\TermDD",
+      "description": {
+        "it": "Controllo di flusso di Desktop remoto. Il servizio TermDD non esiste più in Windows 11, ma un componente di Desktop remoto cita ancora questa chiave.",
+        "en": "Remote Desktop flow control. The TermDD service no longer exists in Windows 11, but a Remote Desktop component still refers to this key."
+      },
+      "settings": [
+        {
+          "name": "FlowControlDisable",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 1, "betterrdp-gaming": 1 },
+          "allowed": { "values": [ 0, 1 ] },
+          "scope": "rdp",
+          "uncertain": true,
+          "restart": true,
+          "note": {
+            "it": "Con 1 disattiva il controllo di flusso. Microsoft lo descrive per Windows Vista e Windows Server 2008.",
+            "en": "Set to 1, it turns off flow control. Microsoft documents it for Windows Vista and Windows Server 2008."
+          }
+        },
+        {
+          "name": "FlowControlDisplayBandwidth",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 16, "betterrdp-gaming": 32 },
+          "allowed": { "min": 0, "max": 255 },
+          "scope": "rdp",
+          "uncertain": true,
+          "restart": true,
+          "note": {
+            "it": "Peso della grafica nella banda disponibile. Se è assente vale 70. Con FlowControlDisable = 1 non dovrebbe contare.",
+            "en": "Weight of graphics in the available bandwidth. When absent it is 70. With FlowControlDisable = 1 it should not matter."
+          }
+        },
+        {
+          "name": "FlowControlChannelBandwidth",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 144, "betterrdp-gaming": 144 },
+          "allowed": { "min": 0, "max": 255 },
+          "scope": "rdp",
+          "uncertain": true,
+          "restart": true,
+          "note": {
+            "it": "Peso degli altri canali, come Appunti, stampanti e dischi. Se è assente vale 30. Con FlowControlDisable = 1 non dovrebbe contare.",
+            "en": "Weight of the other channels, such as clipboard, printers and drives. When absent it is 30. With FlowControlDisable = 1 it should not matter."
+          }
+        },
+        {
+          "name": "FlowControlChargePostCompression",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 0, "betterrdp-gaming": 0 },
+          "allowed": { "values": [ 0, 1 ] },
+          "scope": "rdp",
+          "uncertain": true,
+          "restart": true,
+          "note": {
+            "it": "Con 1 la banda si calcola dopo la compressione. Con FlowControlDisable = 1 non dovrebbe contare.",
+            "en": "Set to 1, bandwidth is measured after compression. With FlowControlDisable = 1 it should not matter."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "registry",
+      "key": "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations",
+      "description": {
+        "it": "Limite dei fotogrammi al secondo nelle sessioni remote.",
+        "en": "Frame rate limit in remote sessions."
+      },
+      "settings": [
+        {
+          "name": "DWMFRAMEINTERVAL",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 15, "betterrdp-gaming": 8 },
+          "allowed": { "min": 1, "max": 1000 },
+          "scope": "rdp",
+          "restart": true,
+          "note": {
+            "it": "15 porta il limite da 30 a 60 fotogrammi al secondo ed è documentato da Microsoft. 8 è una scelta di BetterRDP.",
+            "en": "15 raises the limit from 30 to 60 frames per second and is documented by Microsoft. 8 is a BetterRDP choice."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "registry",
+      "key": "SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp",
+      "description": {
+        "it": "Listener di Desktop remoto.",
+        "en": "Remote Desktop listener."
+      },
+      "settings": [
+        {
+          "name": "InteractiveDelay",
+          "type": "REG_DWORD",
+          "default": 50,
+          "presets": { "betterrdp-standard": 0, "betterrdp-gaming": 0 },
+          "allowed": { "min": 0, "max": 1000 },
+          "scope": "rdp",
+          "restart": true,
+          "note": {
+            "it": "Windows usa 50. BetterRDP lo azzera per ridurre il ritardo.",
+            "en": "Windows uses 50. BetterRDP sets it to zero to reduce delay."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "registry",
+      "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+      "description": {
+        "it": "Priorità delle attività multimediali di Windows.",
+        "en": "Priority of Windows multimedia tasks."
+      },
+      "settings": [
+        {
+          "name": "SystemResponsiveness",
+          "type": "REG_DWORD",
+          "default": 20,
+          "presets": { "betterrdp-standard": 0 },
+          "unmodifiedBy": [ "betterrdp-gaming" ],
+          "allowed": { "min": 0, "max": 100 },
+          "scope": "computer",
+          "restart": true,
+          "note": {
+            "it": "Percentuale di CPU riservata alle attività a bassa priorità. Secondo Microsoft i valori sotto 10 sono trattati come 20.",
+            "en": "Percentage of CPU reserved for low-priority tasks. According to Microsoft, values below 10 are treated as 20."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "registry",
+      "key": "SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+      "description": {
+        "it": "Client delle cartelle condivise (SMB). Non riguarda Desktop remoto.",
+        "en": "Shared folder client (SMB). Not related to Remote Desktop."
+      },
+      "settings": [
+        {
+          "name": "DisableBandwidthThrottling",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 1, "betterrdp-gaming": 1 },
+          "allowed": { "values": [ 0, 1 ] },
+          "scope": "computer",
+          "restart": true,
+          "note": {
+            "it": "Con 1 le cartelle condivise non limitano la velocità sulle reti con latenza alta.",
+            "en": "Set to 1, shared folders do not throttle speed on high-latency networks."
+          }
+        },
+        {
+          "name": "DisableLargeMtu",
+          "type": "REG_DWORD",
+          "default": null,
+          "presets": { "betterrdp-standard": 0, "betterrdp-gaming": 0 },
+          "allowed": { "values": [ 0, 1 ] },
+          "scope": "computer",
+          "restart": true,
+          "note": {
+            "it": "Con 0 le cartelle condivise possono usare trasferimenti fino a 1 MB per richiesta.",
+            "en": "Set to 0, shared folders can use transfers of up to 1 MB per request."
+          }
+        }
+      ]
+    }
+  ]
+}

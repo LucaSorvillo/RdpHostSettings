@@ -16,5 +16,5 @@ TestResults/
 # File di Microsoft: si leggono dal PC, non si copiano nel repository
 *.admx
 *.adml
-!tests/**/Fixtures/*.admx
+!tests/**/Fixtures/**/*.admx
 !tests/**/Fixtures/**/*.adml

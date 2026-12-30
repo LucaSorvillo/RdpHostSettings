@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File di prova scritto per questo progetto. Non contiene testi di Microsoft. -->
+<policyDefinitionResources xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions" revision="1.0" schemaVersion="1.0">
+  <displayName>Prova</displayName>
+  <description>Prova</description>
+  <resources>
+    <stringTable>
+      <string id="WindowsComponents">Componenti di prova</string>
+      <string id="TestSupportedNew">Supportato dal Windows di prova</string>
+    </stringTable>
+  </resources>
+</policyDefinitionResources>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File di prova scritto per questo progetto. Non contiene testi di Microsoft. -->
+<policyDefinitionResources xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions" revision="1.0" schemaVersion="1.0">
+  <displayName>Test</displayName>
+  <description>Test</description>
+  <resources>
+    <stringTable>
+      <string id="TestSupportedOld">Supported only by an old test Windows</string>
+      <string id="TS_GP_NODE">Remote test</string>
+      <string id="TS_CLIENT">Test client</string>
+      <string id="TS_TERMINAL_SERVER">Test host</string>
+      <string id="TEST_GRAPHICS">Test graphics</string>
+      <string id="TEST_GRAPHICS_OLD">Old test graphics</string>
+      <string id="TEST_TRANSPORT">Choose the test transport</string>
+      <string id="TEST_TRANSPORT_Help">
+        First paragraph.
+
+
+        Second paragraph.
+      </string>
+      <string id="TEST_TRANSPORT_TCP">TCP alone</string>
+      <string id="TEST_TRANSPORT_BOTH">UDP and TCP</string>
+      <string id="TEST_HELP">Explanation of the test policy.</string>
+      <string id="TEST_VIRTUAL_A">Virtual graphics, new</string>
+      <string id="TEST_VIRTUAL_B">Virtual graphics, old</string>
+      <string id="TEST_COMPRESSION">Test compression</string>
+      <string id="TEST_LEVEL_0">None</string>
+      <string id="TEST_LEVEL_1">Light</string>
+      <string id="TEST_LEVEL_2">Balanced</string>
+      <string id="TEST_LEVEL_3">Strong</string>
+      <string id="TEST_AVC444">Prefer full color</string>
+      <string id="TEST_CAPTURE">Test capture</string>
+      <string id="TEST_HIGHEST">Top</string>
+      <string id="TEST_MEDIUM">Middle</string>
+      <string id="TEST_LOWEST">Bottom</string>
+      <string id="TEST_QUALITY">Test quality</string>
+      <string id="TEST_QUALITY_1">Perfect</string>
+      <string id="TEST_QUALITY_2">Good</string>
+      <string id="TEST_QUALITY_3">Fair</string>
+      <string id="TEST_QUALITY_4">Poor</string>
+      <string id="TEST_MONITORS">Limit the test monitors</string>
+      <string id="TEST_INVERTED">Allow test connections</string>
+      <string id="TEST_TIMEOUT">Test time limit</string>
+      <string id="TEST_NEVER">Never</string>
+      <string id="TEST_MINUTE">1 minute</string>
+      <string id="TEST_TEXTS">Start a test program</string>
+      <string id="TEST_NO_VALUES">Hide a test command</string>
+      <string id="TEST_SORTED">Choose a test drive</string>
+      <string id="TEST_DRIVE_Z">Z drive</string>
+      <string id="TEST_DRIVE_G">G drive</string>
+      <string id="TEST_UNSUPPORTED">Test list</string>
+      <string id="TEST_HIDDEN">Not a host policy</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="TEST_TRANSPORT">
+        <text>Pick one transport.</text>
+        <dropdownList refId="TEST_TRANSPORT_LIST" noSort="true" defaultItem="1">Transport:</dropdownList>
+      </presentation>
+      <presentation id="TEST_COMPRESSION">
+        <dropdownList refId="TEST_COMPRESSION_LIST" noSort="true" defaultItem="2">Level:</dropdownList>
+      </presentation>
+      <presentation id="TEST_CAPTURE">
+        <dropdownList refId="TEST_CAPTURE_RATE" noSort="true" defaultItem="0">Rate:</dropdownList>
+        <dropdownList refId="TEST_CAPTURE_QUALITY" noSort="true" defaultItem="0">Quality:</dropdownList>
+      </presentation>
+      <presentation id="TEST_QUALITY">
+        <dropdownList refId="TEST_QUALITY_LIST" noSort="true" defaultItem="2">Quality:</dropdownList>
+      </presentation>
+      <presentation id="TEST_MONITORS">
+        <decimalTextBox refId="TEST_MONITORS_COUNT" defaultValue="4" spinStep="2">Monitors</decimalTextBox>
+      </presentation>
+      <presentation id="TEST_TIMEOUT">
+        <dropdownList refId="TEST_TIMEOUT_LIST" noSort="true" defaultItem="0">End after:</dropdownList>
+      </presentation>
+      <presentation id="TEST_TEXTS">
+        <textBox refId="TEST_TEXTS_PATH"><label>Program path</label></textBox>
+        <textBox refId="TEST_TEXTS_FOLDER"><label>Folder</label><defaultValue>%TEMP%</defaultValue></textBox>
+      </presentation>
+      <presentation id="TEST_SORTED">
+        <dropdownList refId="TEST_SORTED_LIST" defaultItem="0">Drive:</dropdownList>
+      </presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

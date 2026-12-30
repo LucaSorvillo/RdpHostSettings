@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File di prova scritto per questo progetto. Non contiene testi di Microsoft. -->
+<policyDefinitions xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions" revision="1.0" schemaVersion="1.0">
+  <policyNamespaces>
+    <target prefix="windows" namespace="Microsoft.Policies.Windows" />
+  </policyNamespaces>
+  <resources minRequiredRevision="1.0" />
+  <supportedOn>
+    <definitions>
+      <definition name="TestSupportedNew" displayName="$(string.TestSupportedNew)" />
+    </definitions>
+  </supportedOn>
+  <categories>
+    <category name="WindowsComponents" displayName="$(string.WindowsComponents)" />
+  </categories>
+</policyDefinitions>
