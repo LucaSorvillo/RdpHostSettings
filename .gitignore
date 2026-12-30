@@ -1,0 +1,20 @@
+# Compilazione
+bin/
+obj/
+dist/
+publish/
+TestResults/
+*.binlog
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# File di Microsoft: si leggono dal PC, non si copiano nel repository
+*.admx
+*.adml
+!tests/**/Fixtures/*.admx
+!tests/**/Fixtures/**/*.adml
