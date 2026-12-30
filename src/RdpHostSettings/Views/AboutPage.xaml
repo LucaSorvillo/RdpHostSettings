@@ -64,6 +64,7 @@
                 <tk:SettingsExpander.HeaderIcon>
                     <FontIcon Glyph="&#xE8F1;" />
                 </tk:SettingsExpander.HeaderIcon>
+                <Button Command="{x:Bind ViewModel.ShowLicensesCommand}" Content="{c:Loc Key=About_Licenses}" />
                 <tk:SettingsExpander.ItemTemplate>
                     <DataTemplate x:DataType="vm:Library">
                         <tk:SettingsCard Description="{x:Bind License}" Header="{x:Bind Name}" />

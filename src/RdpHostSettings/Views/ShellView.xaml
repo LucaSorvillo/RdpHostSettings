@@ -4,7 +4,9 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:c="using:RdpHostSettings.Controls"
-    xmlns:core="using:RdpHostSettings.Core.Settings">
+    xmlns:core="using:RdpHostSettings.Core.Settings"
+    KeyboardAcceleratorPlacementMode="Hidden">
+    <!-- Hidden: altrimenti il suggerimento "Ctrl+F" comparirebbe su ogni punto della finestra. -->
     <UserControl.KeyboardAccelerators>
         <KeyboardAccelerator Key="F" Invoked="OnFindInvoked" Modifiers="Control" />
         <KeyboardAccelerator Key="F5" Invoked="OnReloadInvoked" />
@@ -19,6 +21,7 @@
             x:Name="AppTitleBar"
             Title="RDP Host Settings"
             IsPaneToggleButtonVisible="True"
+            IsTabStop="False"
             PaneToggleRequested="OnPaneToggleRequested">
             <TitleBar.IconSource>
                 <ImageIconSource ImageSource="ms-appx:///Assets/AppIcon.png" />
@@ -27,6 +30,7 @@
                 x:Name="SearchBox"
                 Width="360"
                 VerticalAlignment="Center"
+                AutomationProperties.AcceleratorKey="Ctrl+F"
                 AutomationProperties.AutomationId="Search"
                 AutomationProperties.Name="{c:Loc Key=Search_Placeholder}"
                 PlaceholderText="{c:Loc Key=Search_Placeholder}"
@@ -178,6 +182,7 @@
                 </ContentControl>
 
                 <Border
+                    x:Name="PendingBar"
                     Grid.Row="2"
                     Padding="32,12"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"

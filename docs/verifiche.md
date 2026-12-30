@@ -1,6 +1,6 @@
-# Verifiche (Fase 0)
+# Verifiche
 
-Controlli fatti in sola lettura il 30 dicembre 2026, prima di scrivere codice. Nomi, opzioni e "Supportato in" vengono da `TerminalServer.admx` e `TerminalServer.adml` del PC di riferimento, non da documentazione esterna.
+Controlli fatti in sola lettura il 30 dicembre 2026, prima di scrivere codice (Fase 0). Nomi, opzioni e "Supportato in" vengono da `TerminalServer.admx` e `TerminalServer.adml` del PC di riferimento, non da documentazione esterna.
 
 ## In breve
 
@@ -56,7 +56,7 @@ Prova fatta con un'app minima, unpackaged e self-contained, con `SettingsCard`, 
 Due avvertenze per i pacchetti:
 
 - i file sciolti nella cartella del progetto finiscono dentro l'exe, quindi log e output di compilazione vanno tenuti fuori;
-- il file singolo si estrae in una cartella temporanea dell'utente a ogni nuova versione. Con un'app che gira da amministratore è un punto da valutare nella Fase 4.
+- il file singolo si estrae in una cartella temporanea dell'utente, che altri programmi dell'utente possono modificare. Per un'app che gira da amministratore non è l'ideale: per questo il README consiglia l'installer.
 
 ## Criteri dei preset
 
@@ -147,3 +147,10 @@ Il nodo Remote Desktop Session Host contiene 85 criteri: 76 del computer, 2 di e
 - `TS_RDSAppX_WaitForRegistration` usa la sottochiave `AllUserInstallAgent`.
 - In diversi criteri "Disattivata" non vale 0: per esempio `TS_AUTO_RECONNECT` usa 1 e `TS_EASY_PRINT` usa 4. Il valore va sempre letto dall'ADMX.
 - `TS_DISCONNECT_ON_LOCK_POLICY` e `TS_DISCONNECT_ON_LOCK_AAD_POLICY` citano `SUPPORTED_Windows_11_0_22H2_SERVER`, che non è definito in nessun file ADMX: il loro "Supportato in" resta senza testo.
+
+## Difetti di WinUI 2.7.2 aggirati
+
+Trovati nella Fase 4. Da riprovare quando si aggiorna il Windows App SDK.
+
+- **`ItemsView`**: con un elemento scelto da codice, l'app va in errore quando il focus entra nell'elenco con Tab. Rimedio in `PresetsPage.xaml.cs`.
+- **Chiusura**: se .NET libera la memoria dopo che WinUI si è smontata, il processo va in errore mentre esce. Il rimedio è uscire prima, in `App.xaml.cs`.

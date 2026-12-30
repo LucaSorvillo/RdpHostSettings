@@ -7,11 +7,16 @@
     xmlns:tk="using:CommunityToolkit.WinUI.Controls"
     xmlns:v="using:RdpHostSettings.Views"
     xmlns:vm="using:RdpHostSettings.ViewModels">
+    <!-- Le liste riusano gli elementi e i controlli del Toolkit fissano il nome per l'accessibilità una volta sola:
+         senza AutomationProperties.Name un lettore dello schermo direbbe il nome di un altro criterio. -->
     <UserControl.Resources>
         <v:PolicyRowTemplateSelector x:Key="RowSelector">
             <v:PolicyRowTemplateSelector.Info>
                 <DataTemplate x:DataType="vm:InfoRow">
-                    <tk:SettingsCard Description="{x:Bind Text, Mode=OneWay}" Header="{x:Bind Title}">
+                    <tk:SettingsCard
+                        AutomationProperties.Name="{x:Bind Title}"
+                        Description="{x:Bind Text, Mode=OneWay}"
+                        Header="{x:Bind Title}">
                         <c:CopyButton
                             AutomationProperties.Name="{x:Bind v:PoliciesPage.CopyName(Title)}"
                             Text="{x:Bind CopyText, Mode=OneWay}"
@@ -21,7 +26,10 @@
             </v:PolicyRowTemplateSelector.Info>
             <v:PolicyRowTemplateSelector.Choice>
                 <DataTemplate x:DataType="vm:ChoiceRow">
-                    <tk:SettingsCard Header="{x:Bind Title}" IsEnabled="{x:Bind IsEnabled, Mode=OneWay}">
+                    <tk:SettingsCard
+                        AutomationProperties.Name="{x:Bind Title}"
+                        Header="{x:Bind Title}"
+                        IsEnabled="{x:Bind IsEnabled, Mode=OneWay}">
                         <c:ChoiceBox
                             MinWidth="240"
                             MaxWidth="420"
@@ -32,7 +40,10 @@
             </v:PolicyRowTemplateSelector.Choice>
             <v:PolicyRowTemplateSelector.Number>
                 <DataTemplate x:DataType="vm:NumberRow">
-                    <tk:SettingsCard Header="{x:Bind Title}" IsEnabled="{x:Bind IsEnabled, Mode=OneWay}">
+                    <tk:SettingsCard
+                        AutomationProperties.Name="{x:Bind Title}"
+                        Header="{x:Bind Title}"
+                        IsEnabled="{x:Bind IsEnabled, Mode=OneWay}">
                         <c:NumberEditor
                             MinWidth="140"
                             AutomationProperties.Name="{x:Bind Title}"
@@ -42,7 +53,10 @@
             </v:PolicyRowTemplateSelector.Number>
             <v:PolicyRowTemplateSelector.Text>
                 <DataTemplate x:DataType="vm:TextRow">
-                    <tk:SettingsCard Header="{x:Bind Title}" IsEnabled="{x:Bind IsEnabled, Mode=OneWay}">
+                    <tk:SettingsCard
+                        AutomationProperties.Name="{x:Bind Title}"
+                        Header="{x:Bind Title}"
+                        IsEnabled="{x:Bind IsEnabled, Mode=OneWay}">
                         <TextBox
                             Width="300"
                             AutomationProperties.IsRequiredForForm="{x:Bind IsRequired}"
@@ -77,6 +91,7 @@
                     <tk:SettingsExpander
                         AutomationProperties.AutomationId="{x:Bind Policy.Name}"
                         AutomationProperties.HelpText="{x:Bind HelpText, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind Name}"
                         Header="{x:Bind Name}"
                         IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
                         ItemTemplate="{StaticResource RowSelector}"
@@ -117,7 +132,8 @@
             <ItemsRepeater
                 x:Name="PolicyList"
                 ItemTemplate="{StaticResource ItemSelector}"
-                ItemsSource="{x:Bind ViewModel.Items}">
+                ItemsSource="{x:Bind ViewModel.Items}"
+                TabFocusNavigation="Local">
                 <ItemsRepeater.Layout>
                     <StackLayout Spacing="4" />
                 </ItemsRepeater.Layout>

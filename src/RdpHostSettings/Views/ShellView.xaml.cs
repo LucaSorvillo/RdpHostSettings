@@ -1,3 +1,4 @@
+using CommunityToolkit.WinUI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
@@ -22,11 +23,18 @@ public sealed partial class ShellView : UserControl
         InitializeComponent();
 
         SizeChanged += (_, e) => ArrangeTitleBar(e.NewSize.Width);
+
+        // Si parte dal menu. Con Pointer il riquadro del focus non si vede finché non si usa la tastiera.
+        Loaded += (_, _) => ((Control)Navigation.SelectedItem).Focus(FocusState.Pointer);
         ViewModel.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(ShellViewModel.PendingText))
             {
                 FrameworkElementAutomationPeer.FromElement(PendingLabel)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+            }
+            else if (e.PropertyName == nameof(ShellViewModel.HasChanges) && !ViewModel.HasChanges && IsFocusIn(PendingBar))
+            {
+                FocusPage();
             }
         };
         Navigate(Enum.TryParse<PageKey>(page, ignoreCase: true, out var key) ? key : PageKey.General);
@@ -48,6 +56,12 @@ public sealed partial class ShellView : UserControl
     public void Navigate(PageKey page) => Navigation.SelectedItem = Navigation.MenuItems.Concat(Navigation.FooterMenuItems)
         .OfType<NavigationViewItem>()
         .First(item => (string)item.Tag == page.ToString());
+
+    private bool IsFocusIn(FrameworkElement area) =>
+        FocusManager.GetFocusedElement(XamlRoot) is FrameworkElement focused && focused.FindAscendants().Contains(area);
+
+    /// <summary>Se il controllo attivo sparisce, WinUI ricomincia dal primo della finestra. Meglio ricominciare dalla pagina.</summary>
+    private void FocusPage() => (FocusManager.FindFirstFocusableElement(PageHost) as Control)?.Focus(FocusState.Programmatic);
 
     private T Track<T>(T viewModel)
         where T : PageViewModel
@@ -97,12 +111,17 @@ public sealed partial class ShellView : UserControl
 
     private void OnPaneToggleRequested(TitleBar sender, object args) => Navigation.IsPaneOpen = !Navigation.IsPaneOpen;
 
+    // Con una finestra di dialogo aperta le scorciatoie non fanno nulla: lo stato non deve cambiare sotto ciò che mostra.
     private void OnFindInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) =>
-        args.Handled = SearchBox.Focus(FocusState.Keyboard);
+        args.Handled = _isBusy || SearchBox.Focus(FocusState.Keyboard);
 
     private void OnReloadInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
-        ViewModel.ReloadCommand.Execute(null);
+        if (!_isBusy)
+        {
+            ViewModel.ReloadCommand.Execute(null);
+        }
+
         args.Handled = true;
     }
 

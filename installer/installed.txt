@@ -1,0 +1,2 @@
+RDP Host Settings, versione installata. Non eliminare questo file: dice all'app di tenere i dati in %ProgramData%\RdpHostSettings.
+RDP Host Settings, installed version. Don't delete this file: it tells the app to keep its data in %ProgramData%\RdpHostSettings.

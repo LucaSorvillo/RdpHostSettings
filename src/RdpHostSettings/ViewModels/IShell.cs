@@ -9,6 +9,9 @@ public interface IShell
 
     Task ShowMessageAsync(string title, string message);
 
+    /// <summary>Mostra un testo lungo, da scorrere e copiare.</summary>
+    Task ShowTextAsync(string title, string text);
+
     Task<bool> ConfirmAsync(string title, string message, string accept);
 
     Task<string?> AskNameAsync(string title, string initial, string accept, Func<string, bool> isAvailable);

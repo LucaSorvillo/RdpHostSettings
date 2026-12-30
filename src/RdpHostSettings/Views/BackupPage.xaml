@@ -37,13 +37,16 @@
                 Severity="Warning" />
 
             <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{c:Loc Key=Backup_List}" />
-            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Items}">
+            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Items}" TabFocusNavigation="Local">
                 <ItemsRepeater.Layout>
                     <StackLayout Spacing="4" />
                 </ItemsRepeater.Layout>
                 <ItemsRepeater.ItemTemplate>
                     <DataTemplate x:DataType="vm:BackupItem">
-                        <tk:SettingsCard Description="{x:Bind Description}" Header="{x:Bind Name}">
+                        <tk:SettingsCard
+                            AutomationProperties.Name="{x:Bind Name}"
+                            Description="{x:Bind Description}"
+                            Header="{x:Bind Name}">
                             <tk:SettingsCard.HeaderIcon>
                                 <FontIcon Glyph="{x:Bind Glyph}" />
                             </tk:SettingsCard.HeaderIcon>

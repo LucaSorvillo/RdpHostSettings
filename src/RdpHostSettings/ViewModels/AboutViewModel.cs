@@ -82,6 +82,14 @@ public sealed partial class AboutViewModel(AppHost host, IShell shell) : PageVie
         }
     }
 
+    [RelayCommand]
+    private async Task ShowLicensesAsync()
+    {
+        using var stream = typeof(AboutViewModel).Assembly.GetManifestResourceStream("THIRD-PARTY-NOTICES.txt")!;
+        using var reader = new StreamReader(stream);
+        await Shell.ShowTextAsync(Text["About_Licenses"], reader.ReadToEnd());
+    }
+
     private bool Save(AppSettings settings)
     {
         try

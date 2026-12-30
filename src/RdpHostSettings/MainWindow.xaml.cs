@@ -22,6 +22,9 @@ public sealed partial class MainWindow : Window
         AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
         SetSize();
+
+        // Uscire a metà di Applica lascerebbe nel PC solo una parte delle modifiche.
+        AppWindow.Closing += (_, e) => e.Cancel = _shell is { IsWorking: true };
         ShowShell(AppHost.Current.StartPage);
     }
 

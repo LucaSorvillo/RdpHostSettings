@@ -205,5 +205,6 @@
   "About_SectionCredits": "Crediti",
   "About_BetterRdpDescription": "I valori dei preset BetterRDP vengono dallo script di {0}, commit {1}, licenza {2}.",
   "About_Libraries": "Librerie",
-  "About_LibrariesDescription": "Componenti usati dall'app e relative licenze"
+  "About_LibrariesDescription": "Componenti usati dall'app e relative licenze",
+  "About_Licenses": "Testi delle licenze"
 }

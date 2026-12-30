@@ -14,6 +14,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Fixtures\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\installer\RdpHostSettings.iss" Link="Fixtures\RdpHostSettings.iss" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\RdpHostSettings\RdpHostSettings.csproj" Link="Fixtures\RdpHostSettings.csproj" CopyToOutputDirectory="PreserveNewest" />
     <Using Include="Xunit" />
   </ItemGroup>
 </Project>

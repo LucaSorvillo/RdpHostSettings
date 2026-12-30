@@ -13,5 +13,10 @@
     <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
     <!-- I percorsi del PC di sviluppo non devono finire nei file compilati. -->
     <PathMap>$(MSBuildThisFileDirectory)=/src/</PathMap>
+    <!-- Nelle proprietà dell'exe si legge 0.9.0, senza l'hash del commit. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
   </PropertyGroup>
 </Project>
